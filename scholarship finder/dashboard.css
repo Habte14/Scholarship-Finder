@@ -796,6 +796,78 @@
     max-width: 700px;
 }
 
+/* ── Responsive Design ── */
+@media (max-width: 768px) {
+    .dashboard-root {
+        flex-direction: column;
+    }
+
+    .dash-sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1.5px solid var(--border-light);
+        display: none; /* Hidden by default, can add toggle */
+    }
+
+    .dash-main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .status-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .dash-row-2 {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    .app-table {
+        min-width: 600px;
+    }
+
+    .saved-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-layout {
+        flex-direction: column;
+    }
+
+    .profile-card {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .status-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .hero-filters {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .filter-pill {
+        width: 100%;
+    }
+}
+}
+
 .settings-group {
     background: white;
     border-radius: var(--radius-md);

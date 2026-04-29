@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chevening Scholarship – Scholarship Finder</title>
+    <meta name="description"
+        content="Full details for the Chevening Scholarship. Review eligibility, benefits, required documents, and how to apply." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="details.css" />
+</head>
+
+<body>
+
+    <!-- ═══ NAVIGATION ═══ -->
+    <nav class="nav" id="mainNav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon">🎓</div>
+                <span>ScholarshipFinder</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="search.html" class="nav-link active">Scholarships</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="#blog" class="nav-link">Blog</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#login" class="btn btn-ghost btn-sm">Log in</a>
+                <a href="#signup" class="btn btn-primary btn-sm">Sign up free</a>
+            </div>
+            <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <div class="nav-mobile" id="mobileNav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="search.html" class="nav-link active">Scholarships</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="#blog" class="nav-link">Blog</a>
+    </div>
+
+    <!-- ═══ BREADCRUMB ═══ -->
+    <div class="breadcrumb-bar">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span class="breadcrumb-sep">›</span>
+                <a href="search.html">Scholarships</a>
+                <span class="breadcrumb-sep">›</span>
+                <span>Chevening Scholarship</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ═══ DETAILS HEADER ═══ -->
+    <div class="details-header">
+        <div class="container">
+            <div class="details-header-inner">
+
+                <!-- Left: Info -->
+                <div class="details-header-info">
+                    <div class="details-logo-wrap">
+                        <div class="details-logo">🏛️</div>
+                    </div>
+                    <div class="details-meta-main">
+                        <div class="details-badges">
+                            <span class="badge badge-success">✅ Fully Funded</span>
+                            <span class="badge badge-primary">Master's</span>
+                            <span class="badge badge-info">🌍 International</span>
+                            <span class="badge badge-warning">⚡ Closing Soon</span>
+                        </div>
+                        <h1 class="details-title">Chevening Scholarship 2026–2027</h1>
+                        <div class="details-org">
+                            <span>🏛️</span>
+                            <span>UK Government / Foreign Commonwealth & Development Office</span>
+                        </div>
+                        <div class="details-quick-info">
+                            <div class="quick-item">
+                                <span class="quick-icon">🇬🇧</span>
+                                <div>
+                                    <div class="quick-label">Country</div>
+                                    <div class="quick-val">United Kingdom</div>
+                                </div>
+                            </div>
+                            <div class="quick-item">
+                                <span class="quick-icon">📅</span>
+                                <div>
+                                    <div class="quick-label">Deadline</div>
+                                    <div class="quick-val deadline-urgent">Nov 5, 2026</div>
+                                </div>
+                            </div>
+                            <div class="quick-item">
+                                <span class="quick-icon">💰</span>
+                                <div>
+                                    <div class="quick-label">Award Value</div>
+                                    <div class="quick-val">Up to £18,000/yr</div>
+                                </div>
+                            </div>
+                            <div class="quick-item">
+                                <span class="quick-icon">🎓</span>
+                                <div>
+                                    <div class="quick-label">Level</div>
+                                    <div class="quick-val">Master's Degree</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Actions -->
+                <div class="details-actions-panel">
+                    <div class="deadline-countdown" id="countdown">
+                        <div class="countdown-label">Application closes in</div>
+                        <div class="countdown-numbers">
+                            <div class="countdown-unit"><span id="cd-days">243</span><span>Days</span></div>
+                            <div class="countdown-sep">:</div>
+                            <div class="countdown-unit"><span id="cd-hrs">08</span><span>Hrs</span></div>
+                            <div class="countdown-sep">:</div>
+                            <div class="countdown-unit"><span id="cd-min">32</span><span>Min</span></div>
+                        </div>
+                    </div>
+                    <a href="https://www.chevening.org" target="_blank" class="btn btn-primary btn-lg w-100"
+                        id="applyBtn">
+                        🚀 Apply Now
+                    </a>
+                    <div class="action-btn-row">
+                        <button class="btn btn-outline w-100" id="saveBtn" onclick="toggleSave()">
+                            🔖 Save Scholarship
+                        </button>
+                        <button class="btn btn-success w-100" id="trackBtn" onclick="toggleTrack()">
+                            📊 Track Application
+                        </button>
+                    </div>
+                    <div class="share-row">
+                        <span class="share-label">Share:</span>
+                        <button class="share-btn" onclick="shareScholarship('twitter')" title="Share on X">𝕏</button>
+                        <button class="share-btn" onclick="shareScholarship('linkedin')"
+                            title="Share on LinkedIn">in</button>
+                        <button class="share-btn" onclick="copyLink()" title="Copy Link">🔗</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ TABS + CONTENT ═══ -->
+    <div class="details-body">
+        <div class="container details-body-inner">
+
+            <!-- Tabs -->
+            <div class="details-tabs" id="detailsTabs">
+                <button class="details-tab active" data-tab="overview" onclick="switchTab(this)">📋 Overview</button>
+                <button class="details-tab" data-tab="eligibility" onclick="switchTab(this)">✅ Eligibility</button>
+                <button class="details-tab" data-tab="benefits" onclick="switchTab(this)">💎 Benefits</button>
+                <button class="details-tab" data-tab="documents" onclick="switchTab(this)">📁 Documents</button>
+                <button class="details-tab" data-tab="process" onclick="switchTab(this)">🗺️ Application
+                    Process</button>
+            </div>
+
+            <div class="details-content-area">
+
+                <!-- ── TAB: Overview ── -->
+                <div class="tab-panel active" id="tab-overview">
+                    <div class="tab-panel-inner">
+                        <h2 class="content-title">About the Chevening Scholarship</h2>
+                        <p class="content-text">
+                            The Chevening Scholarship is the UK government's global scholarship programme, funded by the
+                            Foreign, Commonwealth & Development Office (FCDO) and partner organisations. It offers full
+                            funding to outstanding individuals with leadership potential to pursue a one-year master's
+                            degree at any UK university.
+                        </p>
+                        <p class="content-text">
+                            Chevening Scholarships are awarded to talented individuals who are nominated for the
+                            scholarship from more than 160 countries and territories worldwide. The programme enables
+                            future leaders to develop professionally and academically, and gain skills that will allow
+                            them to make a real difference in their home countries.
+                        </p>
+
+                        <div class="info-grid">
+                            <div class="info-box">
+                                <div class="info-box-icon">🎯</div>
+                                <h4>Who is it for?</h4>
+                                <p>Mid-career professionals with at least 2 years of work experience who demonstrate
+                                    leadership potential.</p>
+                            </div>
+                            <div class="info-box">
+                                <div class="info-box-icon">🌍</div>
+                                <h4>Where can I study?</h4>
+                                <p>Any UK university of your choice — including Oxford, Cambridge, Imperial, LSE, and
+                                    160+ others.</p>
+                            </div>
+                            <div class="info-box">
+                                <div class="info-box-icon">📅</div>
+                                <h4>Duration</h4>
+                                <p>One academic year (September 2026 – September 2027), with some courses taking up to
+                                    18 months.</p>
+                            </div>
+                            <div class="info-box">
+                                <div class="info-box-icon">📊</div>
+                                <h4>Acceptance Rate</h4>
+                                <p>Approximately 1,650 scholars selected out of over 65,000 applications — highly
+                                    competitive.</p>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box">
+                            <div class="highlight-icon">⭐</div>
+                            <div>
+                                <strong>Why Choose Chevening?</strong>
+                                <p>Chevening is one of the most prestigious international scholarship programmes and is
+                                    widely recognised by governments, businesses, and academia worldwide. Scholars join
+                                    an exclusive alumni network of over 50,000 professionals.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── TAB: Eligibility ── -->
+                <div class="tab-panel" id="tab-eligibility">
+                    <div class="tab-panel-inner">
+                        <h2 class="content-title">Eligibility Criteria</h2>
+                        <p class="content-text">To be eligible for a Chevening Award, applicants must meet all of the
+                            following criteria:</p>
+
+                        <div class="eligibility-list">
+                            <div class="elig-item elig-required">
+                                <div class="elig-icon">✅</div>
+                                <div>
+                                    <div class="elig-title">Citizenship</div>
+                                    <div class="elig-desc">Be a citizen of a Chevening-eligible country or territory and
+                                        not hold British or dual British citizenship.</div>
+                                </div>
+                            </div>
+                            <div class="elig-item elig-required">
+                                <div class="elig-icon">✅</div>
+                                <div>
+                                    <div class="elig-title">Work Experience</div>
+                                    <div class="elig-desc">Have at least 2 years of work or voluntary experience
+                                        (equivalent to 2,800 hours) by the application deadline.</div>
+                                </div>
+                            </div>
+                            <div class="elig-item elig-required">
+                                <div class="elig-icon">✅</div>
+                                <div>
+                                    <div class="elig-title">Undergraduate Degree</div>
+                                    <div class="elig-desc">Hold an undergraduate degree that will allow you to gain
+                                        entry to a postgraduate programme at a UK university.</div>
+                                </div>
+                            </div>
+                            <div class="elig-item elig-required">
+                                <div class="elig-icon">✅</div>
+                                <div>
+                                    <div class="elig-title">Return to Home Country</div>
+                                    <div class="elig-desc">Commit to returning to your home country for a minimum of two
+                                        years after your award has ended.</div>
+                                </div>
+                            </div>
+                            <div class="elig-item elig-required">
+                                <div class="elig-icon">✅</div>
+                                <div>
+                                    <div class="elig-title">English Language</div>
+                                    <div class="elig-desc">Meet the English language requirements for admission to a UK
+                                        university (IELTS 6.5+ or equivalent).</div>
+                                </div>
+                            </div>
+                            <div class="elig-item elig-excluded">
+                                <div class="elig-icon">❌</div>
+                                <div>
+                                    <div class="elig-title">Previous Chevening Award</div>
+                                    <div class="elig-desc">Must not have previously received a Chevening Scholarship or
+                                        Chevening Fellowship.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box highlight-warning">
+                            <div class="highlight-icon">⚠️</div>
+                            <div>
+                                <strong>Important Note</strong>
+                                <p>UK government employees and their close relatives are not eligible to apply. Check
+                                    the full eligibility criteria on the official Chevening website before applying.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── TAB: Benefits ── -->
+                <div class="tab-panel" id="tab-benefits">
+                    <div class="tab-panel-inner">
+                        <h2 class="content-title">What Does the Scholarship Cover?</h2>
+
+                        <div class="benefits-grid">
+                            <div class="benefit-card">
+                                <div class="benefit-icon">🎓</div>
+                                <h4>Tuition Fees</h4>
+                                <p>Full tuition fees paid directly to your university — no limit on course cost.</p>
+                                <div class="benefit-value">100% Covered</div>
+                            </div>
+                            <div class="benefit-card">
+                                <div class="benefit-icon">🏡</div>
+                                <h4>Living Allowance</h4>
+                                <p>Monthly stipend to cover accommodation, food, and personal expenses while in the UK.
+                                </p>
+                                <div class="benefit-value">~£1,180/month</div>
+                            </div>
+                            <div class="benefit-card">
+                                <div class="benefit-icon">✈️</div>
+                                <h4>Travel Costs</h4>
+                                <p>Economy class airfare from your home country to the UK at the start and end of your
+                                    course.</p>
+                                <div class="benefit-value">Fully Covered</div>
+                            </div>
+                            <div class="benefit-card">
+                                <div class="benefit-icon">📦</div>
+                                <h4>Arrival Allowance</h4>
+                                <p>One-time payment upon arrival in the UK to help cover initial setup costs.</p>
+                                <div class="benefit-value">£775 one-time</div>
+                            </div>
+                            <div class="benefit-card">
+                                <div class="benefit-icon">🏥</div>
+                                <h4>Thesis / Dissertation</h4>
+                                <p>Contribution towards thesis or study-related costs during your programme.</p>
+                                <div class="benefit-value">Up to £550</div>
+                            </div>
+                            <div class="benefit-card">
+                                <div class="benefit-icon">🌐</div>
+                                <h4>Alumni Network</h4>
+                                <p>Access to an exclusive global network of 50,000+ Chevening alumni worldwide.</p>
+                                <div class="benefit-value">Lifetime Access</div>
+                            </div>
+                        </div>
+
+                        <div class="total-value-box">
+                            <div class="total-label">Estimated Total Value</div>
+                            <div class="total-amount">£25,000 – £55,000+</div>
+                            <div class="total-note">Depending on university, course, and location within the UK</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── TAB: Documents ── -->
+                <div class="tab-panel" id="tab-documents">
+                    <div class="tab-panel-inner">
+                        <h2 class="content-title">Required Documents</h2>
+                        <p class="content-text">Prepare the following documents before you start your application.
+                            Having everything ready will make the process smoother.</p>
+
+                        <div class="doc-checklist" id="docChecklist">
+                            <div class="doc-category">
+                                <h4 class="doc-category-title">📄 Academic Documents</h4>
+                                <div class="doc-item" onclick="toggleDoc(this)">
+                                    <div class="doc-checkbox" aria-checked="false">✓</div>
+                                    <div class="doc-info">
+                                        <div class="doc-name">Official Undergraduate Degree Certificate</div>
+                                        <div class="doc-note">Scanned copy in PDF format. Must show your degree
+                                            classification.</div>
+                                    </div>
+                                    <span class="doc-required">Required</span>
+                                </div>
+                                <div class="doc-item" onclick="toggleDoc(this)">
+                                    <div class="doc-checkbox" aria-checked="false">✓</div>
+                                    <div class="doc-info">
+                                        <div class="doc-name">Official Academic Transcripts</div>
+                                        <div class="doc-note">Transcripts from all universities attended.</div>
+                                    </div>
+                                    <span class="doc-required">Required</span>
+                                </div>
+                                <div class="doc-item" onclick="toggleDoc(this)">
+                                    <div class="doc-checkbox" aria-checked="false">✓</div>
+                                    <div class="doc-info">
+                                        <div class="doc-name">English Language Certificate</div>
+                                        <div class="doc-note">IELTS (6.5+), TOEFL (85+), or equivalent. Must be from the
+                                            last 2 years.</div>
+                                    </div>
+                                    <span class="doc-required">Required</span>
+                                </div>
+                            </div>
+
+                            <div class="doc-category">
+                                <h4 class="doc-category-title">👤 Personal Documents</h4>
+                                <div class="doc-item" onclick="toggleDoc(this)">
+                                    <div class="doc-checkbox" aria-checked="false">✓</div>
+                                    <div class="doc-info">
+                                        <div class="doc-name">Valid Passport / National ID</div>
+                                        <div class="doc-note">Must be valid for the entire duration of the scholarship.
+                                        </div>
+                                    </div>
+                                    <span class="doc-required">Required</span>
+                                </div>
+                                <div class="doc-item" onclick="toggleDoc(this)">
+                                    <div class="doc-checkbox" aria-checked="false">✓</div>
+                                    <div class="doc-info">
+                                        <div class="doc-name">Passport-Sized Photograph</div>
+                                        <div class="doc-note">Recent photo against a white background (jpeg, max 2MB).
+                                        </div>
+                                    </div>
+                                    <span class="doc-required">Required</span>
+                                </div>
+                            </div>
+
+                            <div class="doc-category">
+                                <h4 class="doc-category-title">📝 Supporting Documents</h4>
+                                <div class="doc-item" onclick="toggleDoc(this)">
+                                    <div class="doc-checkbox" aria-checked="false">✓</div>
+                                    <div class="doc-info">
+                                        <div class="doc-name">Two Reference Letters</div>
+                                        <div class="doc-note">From professional or academic referees. Submitted via the
+                                            online portal.</div>
+                                    </div>
+                                    <span class="doc-required">Required</span>
+                                </div>
+                                <div class="doc-item" onclick="toggleDoc(this)">
+                                    <div class="doc-checkbox" aria-checked="false">✓</div>
+                                    <div class="doc-info">
+                                        <div class="doc-name">Personal Statement / Essays</div>
+                                        <div class="doc-note">4 written essays covering leadership, networking, career
+                                            plans, and why UK.</div>
+                                    </div>
+                                    <span class="doc-required">Required</span>
+                                </div>
+                                <div class="doc-item" onclick="toggleDoc(this)">
+                                    <div class="doc-checkbox" aria-checked="false">✓</div>
+                                    <div class="doc-info">
+                                        <div class="doc-name">Updated CV / Résumé</div>
+                                        <div class="doc-note">Maximum 2 pages. Highlight leadership roles and
+                                            achievements.</div>
+                                    </div>
+                                    <span class="doc-required">Required</span>
+                                </div>
+                                <div class="doc-item" onclick="toggleDoc(this)">
+                                    <div class="doc-checkbox" aria-checked="false">✓</div>
+                                    <div class="doc-info">
+                                        <div class="doc-name">University Admission Letter</div>
+                                        <div class="doc-note">Offer letter from at least one UK university. Submit
+                                            before interview stage.</div>
+                                    </div>
+                                    <span class="doc-required optional">Conditional</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="doc-progress-wrap">
+                            <div class="d-flex justify-between mb-2">
+                                <span style="font-size:0.85rem;font-weight:600">Documents completed</span>
+                                <span id="docProgressText"
+                                    style="font-size:0.85rem;font-weight:700;color:var(--primary)">0 / 9</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" id="docProgressBar" style="width:0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── TAB: Application Process ── -->
+                <div class="tab-panel" id="tab-process">
+                    <div class="tab-panel-inner">
+                        <h2 class="content-title">Application Process</h2>
+                        <p class="content-text">Follow these steps carefully to submit a successful Chevening
+                            Scholarship application.</p>
+
+                        <div class="process-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-dot timeline-dot-1">1</div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">August – November 2025</div>
+                                    <h4 class="timeline-title">Submit Your Online Application</h4>
+                                    <p class="timeline-desc">Complete the Chevening online application form at
+                                        chevening.org. Answer four scholarship essays covering leadership, networking,
+                                        study choices, and future career plans. Apply to three different UK universities
+                                        in your chosen subject area.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot timeline-dot-2">2</div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">November 2025 – January 2026</div>
+                                    <h4 class="timeline-title">Reference Submission</h4>
+                                    <p class="timeline-desc">Your two referees will be sent a link to submit their
+                                        references online. Make sure they are aware of the deadline and can provide a
+                                        strong reference on your leadership qualities.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot timeline-dot-3">3</div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">February – April 2026</div>
+                                    <h4 class="timeline-title">Application Review</h4>
+                                    <p class="timeline-desc">Your application is reviewed by Chevening staff and your
+                                        home country's British Embassy or High Commission. Shortlisted candidates are
+                                        invited for an interview.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot timeline-dot-4">4</div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">April – June 2026</div>
+                                    <h4 class="timeline-title">Interviews</h4>
+                                    <p class="timeline-desc">Interviews are conducted in your home country. They
+                                        typically last 30-45 minutes and focus on your leadership potential, academic
+                                        ability, and future plans.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot timeline-dot-5">5</div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">June 2026</div>
+                                    <h4 class="timeline-title">Award Notification</h4>
+                                    <p class="timeline-desc">Award holders are notified of their scholarship status.
+                                        Successful applicants must obtain unconditional offers from their chosen UK
+                                        universities by July 2026.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot timeline-dot-done">✓</div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">September 2026</div>
+                                    <h4 class="timeline-title">Begin Your Studies in the UK 🎉</h4>
+                                    <p class="timeline-desc">Attend the Chevening orientation programme, meet fellow
+                                        scholars, and begin your master's programme at your chosen UK university.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ SIMILAR SCHOLARSHIPS ═══ -->
+    <section class="section similar-section">
+        <div class="container">
+            <h2 class="section-title" style="text-align:left;margin-bottom:24px;">Similar Scholarships</h2>
+            <div class="similar-grid" id="similarGrid">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="main.js"></script>
+    <script src="details.js"></script>
+</body>
+
+</html>

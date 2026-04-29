@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scholarship Finder – Find Scholarships Worldwide</title>
+  <meta name="description" content="Discover thousands of scholarships worldwide. Filter by country, degree level, and field of study. Track your applications with ease." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════════════════ -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🎓</div>
+      <span>ScholarshipFinder</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link active">Home</a></li>
+      <li><a href="search.html" class="nav-link">Scholarships</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+      <li><a href="#blog" class="nav-link">Blog</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="#login" class="btn btn-ghost btn-sm">Log in</a>
+      <a href="#signup" class="btn btn-primary btn-sm">Sign up free</a>
+    </div>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="nav-mobile" id="mobileNav">
+  <a href="index.html" class="nav-link active">Home</a>
+  <a href="search.html" class="nav-link">Scholarships</a>
+  <a href="dashboard.html" class="nav-link">Dashboard</a>
+  <a href="#blog" class="nav-link">Blog</a>
+  <div style="display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border-light)">
+    <a href="#login" class="btn btn-outline w-100">Log in</a>
+    <a href="#signup" class="btn btn-primary w-100">Sign up</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO SECTION
+═══════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <!-- Animated background orbs -->
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-grid"></div>
+
+  <div class="container hero-content">
+    <div class="hero-badge animate-fade-up">
+      <span>🌍</span> Over 50,000+ scholarships available
+    </div>
+
+    <h1 class="hero-title animate-fade-up delay-1">
+      Find the Perfect<br/>
+      <span class="hero-gradient-text">Scholarship</span> for You
+    </h1>
+
+    <p class="hero-subtitle animate-fade-up delay-2">
+      Discover thousands of scholarships worldwide. Filter by country, degree level, 
+      and field of study. Apply and track your applications in one place.
+    </p>
+
+    <!-- Search Bar -->
+    <div class="hero-search animate-fade-up delay-3" id="heroSearch">
+      <div class="search-icon">🔍</div>
+      <input
+        type="text"
+        class="search-input"
+        id="heroSearchInput"
+        placeholder="Find scholarships worldwide..."
+        autocomplete="off"
+      />
+      <button class="search-btn" onclick="doSearch()">
+        Search Scholarships
+      </button>
+    </div>
+
+    <!-- Quick Filters -->
+    <div class="hero-filters animate-fade-up delay-4">
+      <select class="filter-pill" id="filterCountry">
+        <option value="">🌍 Any Country</option>
+        <option value="us">🇺🇸 United States</option>
+        <option value="uk">🇬🇧 United Kingdom</option>
+        <option value="ca">🇨🇦 Canada</option>
+        <option value="au">🇦🇺 Australia</option>
+        <option value="de">🇩🇪 Germany</option>
+        <option value="cn">🇨🇳 China</option>
+        <option value="jp">🇯🇵 Japan</option>
+        <option value="nl">🇳🇱 Netherlands</option>
+      </select>
+
+      <select class="filter-pill" id="filterDegree">
+        <option value="">🎓 Any Degree</option>
+        <option value="bachelor">Bachelor's</option>
+        <option value="master">Master's</option>
+        <option value="phd">PhD / Doctorate</option>
+        <option value="postdoc">Postdoctoral</option>
+        <option value="diploma">Diploma</option>
+      </select>
+
+      <select class="filter-pill" id="filterField">
+        <option value="">📚 Any Field</option>
+        <option value="stem">STEM</option>
+        <option value="arts">Arts & Humanities</option>
+        <option value="business">Business</option>
+        <option value="medicine">Medicine & Health</option>
+        <option value="law">Law</option>
+        <option value="social">Social Sciences</option>
+        <option value="engineering">Engineering</option>
+      </select>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="hero-stats animate-fade-up delay-5">
+      <div class="stat">
+        <span class="stat-value" data-count="52000">0</span>
+        <span class="stat-label">Scholarships</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value" data-count="180">0</span>
+        <span class="stat-label">Countries</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value" data-count="240000">0</span>
+        <span class="stat-label">Students Helped</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value" data-count="98" data-suffix="%">0</span>
+        <span class="stat-label">Satisfaction Rate</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Cards -->
+  <div class="hero-float-cards">
+    <div class="float-card float-card-1">
+      <div class="float-card-icon">🏆</div>
+      <div>
+        <div class="float-card-title">Chevening Scholarship</div>
+        <div class="float-card-sub">🇬🇧 UK · Full Funding</div>
+      </div>
+    </div>
+    <div class="float-card float-card-2">
+      <div class="float-card-icon">✅</div>
+      <div>
+        <div class="float-card-title">Application Accepted!</div>
+        <div class="float-card-sub">MIT · Master's Program</div>
+      </div>
+    </div>
+    <div class="float-card float-card-3">
+      <div class="float-card-icon">🔔</div>
+      <div>
+        <div class="float-card-title">Deadline in 5 days</div>
+        <div class="float-card-sub">Fulbright · PhD</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     FEATURED SCHOLARSHIPS
+═══════════════════════════════════════════════════════ -->
+<section class="section" id="featured" style="background: var(--bg-white);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">⭐ Featured</div>
+      <h2 class="section-title">Top Scholarships This Month</h2>
+      <p class="section-subtitle">Hand-picked opportunities with upcoming deadlines and high acceptance rates.</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs" id="categoryTabs">
+      <button class="cat-tab active" data-cat="all">All</button>
+      <button class="cat-tab" data-cat="us">🇺🇸 USA</button>
+      <button class="cat-tab" data-cat="uk">🇬🇧 UK</button>
+      <button class="cat-tab" data-cat="eu">🇪🇺 Europe</button>
+      <button class="cat-tab" data-cat="asia">🌏 Asia</button>
+      <button class="cat-tab" data-cat="stem">STEM</button>
+      <button class="cat-tab" data-cat="arts">Arts</button>
+    </div>
+
+    <!-- Scholarship Cards Grid -->
+    <div class="scholarships-grid" id="featuredGrid">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <div class="text-center mt-4" style="margin-top:40px;">
+      <a href="search.html" class="btn btn-outline btn-lg">
+        View All Scholarships →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     HOW IT WORKS
+═══════════════════════════════════════════════════════ -->
+<section class="section how-section" id="how">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">⚡ Simple Process</div>
+      <h2 class="section-title">How Scholarship Finder Works</h2>
+      <p class="section-subtitle">From discovery to acceptance in three simple steps.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card animate-fade-up">
+        <div class="step-number">01</div>
+        <div class="step-icon-wrap">
+          <div class="step-icon">🔍</div>
+        </div>
+        <h3 class="step-title">Search</h3>
+        <p class="step-desc">Use smart filters to discover scholarships matching your profile, goals, and eligibility.</p>
+        <div class="step-connector"></div>
+      </div>
+
+      <div class="step-card animate-fade-up delay-2">
+        <div class="step-number">02</div>
+        <div class="step-icon-wrap step-icon-wrap-2">
+          <div class="step-icon">🔖</div>
+        </div>
+        <h3 class="step-title">Save</h3>
+        <p class="step-desc">Bookmark your favorite scholarships and organize them into custom lists for easy access.</p>
+        <div class="step-connector"></div>
+      </div>
+
+      <div class="step-card animate-fade-up delay-4">
+        <div class="step-number">03</div>
+        <div class="step-icon-wrap step-icon-wrap-3">
+          <div class="step-icon">📊</div>
+        </div>
+        <h3 class="step-title">Track</h3>
+        <p class="step-desc">Monitor your application status, get deadline reminders, and celebrate every milestone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CATEGORIES / FIELDS
+═══════════════════════════════════════════════════════ -->
+<section class="section" style="background: var(--bg-white);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">📚 Explore</div>
+      <h2 class="section-title">Browse by Field of Study</h2>
+    </div>
+    <div class="fields-grid">
+      <a href="search.html?field=stem" class="field-card">
+        <div class="field-icon">🔬</div>
+        <div class="field-name">STEM</div>
+        <div class="field-count">12,400+ scholarships</div>
+      </a>
+      <a href="search.html?field=business" class="field-card">
+        <div class="field-icon">💼</div>
+        <div class="field-name">Business</div>
+        <div class="field-count">8,200+ scholarships</div>
+      </a>
+      <a href="search.html?field=medicine" class="field-card">
+        <div class="field-icon">🏥</div>
+        <div class="field-name">Medicine</div>
+        <div class="field-count">6,800+ scholarships</div>
+      </a>
+      <a href="search.html?field=arts" class="field-card">
+        <div class="field-icon">🎨</div>
+        <div class="field-name">Arts & Humanities</div>
+        <div class="field-count">5,600+ scholarships</div>
+      </a>
+      <a href="search.html?field=law" class="field-card">
+        <div class="field-icon">⚖️</div>
+        <div class="field-name">Law</div>
+        <div class="field-count">3,900+ scholarships</div>
+      </a>
+      <a href="search.html?field=engineering" class="field-card">
+        <div class="field-icon">⚙️</div>
+        <div class="field-name">Engineering</div>
+        <div class="field-count">9,100+ scholarships</div>
+      </a>
+      <a href="search.html?field=social" class="field-card">
+        <div class="field-icon">🌐</div>
+        <div class="field-name">Social Sciences</div>
+        <div class="field-count">4,200+ scholarships</div>
+      </a>
+      <a href="search.html?field=education" class="field-card">
+        <div class="field-icon">📖</div>
+        <div class="field-name">Education</div>
+        <div class="field-count">3,100+ scholarships</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════════════════ -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">💬 Success Stories</div>
+      <h2 class="section-title">Students Who Made It</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Thanks to Scholarship Finder, I discovered the Chevening Scholarship and got fully funded to study at Oxford. The tracking feature kept me on top of deadlines.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background: linear-gradient(135deg,#667eea,#764ba2)">AM</div>
+          <div>
+            <div class="author-name">Amara Mensah</div>
+            <div class="author-role">MSc Computer Science, Oxford University</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">I applied to 12 scholarships using this platform. The filters helped me find ones I actually qualified for. I won a full ride to MIT for my PhD!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background: linear-gradient(135deg,#f093fb,#f5576c)">KS</div>
+          <div>
+            <div class="author-name">Kenji Sato</div>
+            <div class="author-role">PhD Engineering, MIT</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">The dashboard made it so easy to manage multiple applications. I never missed a deadline and secured the DAAD scholarship to study in Germany.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background: linear-gradient(135deg,#43e97b,#38f9d7)">FO</div>
+          <div>
+            <div class="author-name">Fatima Omar</div>
+            <div class="author-role">Master's Economics, TU Berlin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CTA BANNER
+═══════════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="cta-orb cta-orb-1"></div>
+  <div class="cta-orb cta-orb-2"></div>
+  <div class="container" style="position:relative;z-index:1;text-align:center;">
+    <h2 class="cta-title">Ready to Find Your Scholarship?</h2>
+    <p class="cta-subtitle">Join over 240,000 students who have already found and applied to their dream scholarships.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:32px;">
+      <a href="search.html" class="btn btn-white btn-lg">
+        🔍 Browse Scholarships
+      </a>
+      <a href="#signup" class="btn btn-outline-white btn-lg">
+        Create Free Account
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:12px;">
+          <div class="nav-logo-icon">🎓</div>
+          <span>ScholarshipFinder</span>
+        </div>
+        <p class="footer-desc">Helping students worldwide unlock funding for their education dreams.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-btn" aria-label="Instagram">📷</a>
+          <a href="#" class="social-btn" aria-label="Facebook">f</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Scholarships</h4>
+        <ul class="footer-links">
+          <li><a href="search.html">Browse All</a></li>
+          <li><a href="#">By Country</a></li>
+          <li><a href="#">By Degree</a></li>
+          <li><a href="#">Fully Funded</a></li>
+          <li><a href="#">Closing Soon</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Platform</h4>
+        <ul class="footer-links">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="#">Application Tracker</a></li>
+          <li><a href="#">Saved Scholarships</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Support</h4>
+        <ul class="footer-links">
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ScholarshipFinder. All rights reserved.</p>
+      <p>Made with ❤️ for students worldwide</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="main.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

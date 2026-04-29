@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search Scholarships – Scholarship Finder</title>
+    <meta name="description"
+        content="Search and filter thousands of scholarships by country, degree level, funding type, and deadline." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="search.css" />
+</head>
+
+<body>
+
+    <!-- ═══ NAVIGATION ═══ -->
+    <nav class="nav" id="mainNav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon">🎓</div>
+                <span>ScholarshipFinder</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="search.html" class="nav-link active">Scholarships</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="#blog" class="nav-link">Blog</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#login" class="btn btn-ghost btn-sm">Log in</a>
+                <a href="#signup" class="btn btn-primary btn-sm">Sign up free</a>
+            </div>
+            <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <div class="nav-mobile" id="mobileNav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="search.html" class="nav-link active">Scholarships</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="#blog" class="nav-link">Blog</a>
+    </div>
+
+    <!-- ═══ PAGE HEADER ═══ -->
+    <div class="search-page-header">
+        <div class="container">
+            <div class="search-header-content">
+                <div>
+                    <h1 class="search-page-title">Find Your Scholarship</h1>
+                    <p class="search-page-sub">Showing <strong id="resultCount">0</strong> scholarships matching your
+                        criteria</p>
+                </div>
+                <div class="search-top-bar">
+                    <div class="top-search-wrap">
+                        <span class="top-search-icon">🔍</span>
+                        <input type="text" class="top-search-input" id="topSearch"
+                            placeholder="Search scholarships..." />
+                    </div>
+                    <button class="btn btn-primary" onclick="applyFilters()">
+                        <span>Search</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ MAIN LAYOUT ═══ -->
+    <div class="search-layout container">
+
+        <!-- ── SIDEBAR ── -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-title">🎯 Filters</h3>
+                <button class="btn btn-ghost btn-sm" onclick="clearFilters()" id="clearBtn" style="display:none;">Clear
+                    all</button>
+            </div>
+
+            <!-- Active Filter Tags -->
+            <div id="activeTags" class="active-tags" style="display:none;"></div>
+
+            <!-- Country Filter -->
+            <div class="filter-section">
+                <div class="filter-section-header" onclick="toggleFilter('country')">
+                    <span class="filter-section-label">🌍 Country</span>
+                    <span class="filter-toggle" id="toggle-country">▲</span>
+                </div>
+                <div class="filter-section-body" id="body-country">
+                    <div class="filter-search">
+                        <input type="text" class="form-control" placeholder="Search countries..." id="countrySearch"
+                            oninput="filterOptions('countrySearch','country-list')" />
+                    </div>
+                    <div class="checkbox-list" id="country-list">
+                        <label class="checkbox-item"><input type="checkbox" value="us" onchange="applyFilters()"> 🇺🇸
+                            United States <span class="count">(4,200)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="uk" onchange="applyFilters()"> 🇬🇧
+                            United Kingdom <span class="count">(3,100)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="ca" onchange="applyFilters()"> 🇨🇦
+                            Canada <span class="count">(2,800)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="au" onchange="applyFilters()"> 🇦🇺
+                            Australia <span class="count">(2,200)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="de" onchange="applyFilters()"> 🇩🇪
+                            Germany <span class="count">(1,900)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="cn" onchange="applyFilters()"> 🇨🇳
+                            China <span class="count">(1,700)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="jp" onchange="applyFilters()"> 🇯🇵
+                            Japan <span class="count">(1,400)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="nl" onchange="applyFilters()"> 🇳🇱
+                            Netherlands <span class="count">(980)</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Degree Level -->
+            <div class="filter-section">
+                <div class="filter-section-header" onclick="toggleFilter('degree')">
+                    <span class="filter-section-label">🎓 Degree Level</span>
+                    <span class="filter-toggle" id="toggle-degree">▲</span>
+                </div>
+                <div class="filter-section-body" id="body-degree">
+                    <div class="checkbox-list">
+                        <label class="checkbox-item"><input type="checkbox" value="bachelor" onchange="applyFilters()">
+                            Bachelor's <span class="count">(18,400)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="master" onchange="applyFilters()">
+                            Master's <span class="count">(22,600)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="phd" onchange="applyFilters()"> PhD /
+                            Doctorate <span class="count">(8,900)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="postdoc" onchange="applyFilters()">
+                            Postdoctoral <span class="count">(2,100)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="diploma" onchange="applyFilters()">
+                            Diploma / Certificate <span class="count">(3,400)</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Funding Type -->
+            <div class="filter-section">
+                <div class="filter-section-header" onclick="toggleFilter('funding')">
+                    <span class="filter-section-label">💰 Funding Type</span>
+                    <span class="filter-toggle" id="toggle-funding">▲</span>
+                </div>
+                <div class="filter-section-body" id="body-funding">
+                    <div class="checkbox-list">
+                        <label class="checkbox-item"><input type="checkbox" value="full" onchange="applyFilters()"> ✅
+                            Fully Funded <span class="count">(9,200)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="partial" onchange="applyFilters()">
+                            🔶 Partial Funding <span class="count">(24,800)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="tuition" onchange="applyFilters()">
+                            📋 Tuition Only <span class="count">(8,100)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="living" onchange="applyFilters()"> 🏡
+                            Living Stipend <span class="count">(6,700)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="research" onchange="applyFilters()">
+                            🔬 Research Grant <span class="count">(4,500)</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deadline -->
+            <div class="filter-section">
+                <div class="filter-section-header" onclick="toggleFilter('deadline')">
+                    <span class="filter-section-label">📅 Deadline</span>
+                    <span class="filter-toggle" id="toggle-deadline">▲</span>
+                </div>
+                <div class="filter-section-body" id="body-deadline">
+                    <div class="radio-list">
+                        <label class="radio-item"><input type="radio" name="deadline" value="week"
+                                onchange="applyFilters()"> This week</label>
+                        <label class="radio-item"><input type="radio" name="deadline" value="month"
+                                onchange="applyFilters()"> This month</label>
+                        <label class="radio-item"><input type="radio" name="deadline" value="3months"
+                                onchange="applyFilters()"> Next 3 months</label>
+                        <label class="radio-item"><input type="radio" name="deadline" value="6months"
+                                onchange="applyFilters()"> Next 6 months</label>
+                        <label class="radio-item"><input type="radio" name="deadline" value="any"
+                                onchange="applyFilters()"> Any time</label>
+                    </div>
+                    <div style="margin-top:12px;">
+                        <label class="form-label">Custom date range</label>
+                        <input type="date" class="form-control" id="deadlineFrom" style="margin-bottom:8px;" />
+                        <input type="date" class="form-control" id="deadlineTo" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Apply Btn -->
+            <button class="btn btn-primary w-100" onclick="applyFilters()" style="margin-top:8px;">
+                Apply Filters
+            </button>
+        </aside>
+
+        <!-- ── RESULTS ── -->
+        <main class="results-area">
+
+            <!-- Sort & View Controls -->
+            <div class="results-controls">
+                <div class="sort-control">
+                    <label class="form-label" style="margin-bottom:0;white-space:nowrap;">Sort by:</label>
+                    <select class="form-control" id="sortBy" onchange="applyFilters()"
+                        style="width:auto;padding:8px 36px 8px 14px;">
+                        <option value="relevance">Most Relevant</option>
+                        <option value="deadline">Deadline (Soonest)</option>
+                        <option value="amount">Award Amount</option>
+                        <option value="newest">Newest Added</option>
+                    </select>
+                </div>
+                <div class="view-toggle">
+                    <button class="view-btn active" id="gridView" onclick="setView('grid')" title="Grid View">⊞</button>
+                    <button class="view-btn" id="listView" onclick="setView('list')" title="List View">☰</button>
+                </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="results-grid" id="resultsGrid">
+                <!-- Injected by JS -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <button class="page-btn" onclick="goPage('prev')" id="prevBtn">← Prev</button>
+                <div class="page-numbers" id="pageNumbers"></div>
+                <button class="page-btn" onclick="goPage('next')" id="nextBtn">Next →</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- ═══ MOBILE FILTER MODAL ═══ -->
+    <button class="mobile-filter-fab" id="filterFab" onclick="toggleMobileFilters()">
+        🎯 Filters
+    </button>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="main.js"></script>
+    <script src="search.js"></script>
+</body>
+
+</html>

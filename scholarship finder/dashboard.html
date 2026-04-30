@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Dashboard – Scholarship Finder</title>
+    <meta name="description"
+        content="Track your scholarship applications, monitor deadlines, and manage your progress all in one place." />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+</head>
+
+<body>
+
+    <!-- ═══ NAVIGATION ═══ -->
+    <nav class="nav" id="mainNav">
+        <div class="nav-inner">
+            <a href="../index.html" class="nav-logo">
+                <div class="nav-logo-icon">🎓</div>
+                <span>ScholarshipFinder</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="../search.html" class="nav-link">Scholarships</a></li>
+                <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                <li><a href="../index.html#blog" class="nav-link">Blog</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="user-avatar" title="John Doe">JD</div>
+            </div>
+            <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <div class="nav-mobile" id="mobileNav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../search.html" class="nav-link">Scholarships</a>
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="../index.html#blog" class="nav-link">Blog</a>
+    </div>
+
+    <!-- ═══ DASHBOARD LAYOUT ═══ -->
+    <div class="dashboard-root">
+
+        <!-- ── SIDE PANEL ── -->
+        <aside class="dash-sidebar">
+            <div class="dash-user-card">
+                <div class="dash-avatar">JD</div>
+                <div>
+                    <div class="dash-username">John Doe</div>
+                    <div class="dash-email">j.doe@email.com</div>
+                </div>
+            </div>
+
+            <nav class="dash-nav">
+                <a href="#overview" class="dash-nav-item active" onclick="showSection('overview',this)">
+                    <span class="dash-nav-icon">📊</span> Overview
+                </a>
+                <a href="#applications" class="dash-nav-item" onclick="showSection('applications',this)">
+                    <span class="dash-nav-icon">📋</span> Applications
+                    <span class="dash-nav-badge" id="appBadge">7</span>
+                </a>
+                <a href="#saved" class="dash-nav-item" onclick="showSection('saved',this)">
+                    <span class="dash-nav-icon">🔖</span> Saved
+                    <span class="dash-nav-badge">12</span>
+                </a>
+                <a href="#deadlines" class="dash-nav-item" onclick="showSection('deadlines',this)">
+                    <span class="dash-nav-icon">📅</span> Deadlines
+                    <span class="dash-nav-badge dash-nav-badge-urgent">3</span>
+                </a>
+                <a href="#profile" class="dash-nav-item" onclick="showSection('profile',this)">
+                    <span class="dash-nav-icon">👤</span> Profile
+                </a>
+                <a href="#settings" class="dash-nav-item" onclick="showSection('settings',this)">
+                    <span class="dash-nav-icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="dash-sidebar-cta">
+                <div class="dash-cta-icon">🔍</div>
+                <p>Find more scholarships matching your profile</p>
+                <a href="../search.html" class="btn btn-primary btn-sm w-100" style="margin-top:12px;">Browse Now</a>
+            </div>
+        </aside>
+
+        <!-- ── MAIN CONTENT ── -->
+        <main class="dash-main">
+
+            <!-- ████ SECTION: OVERVIEW ████ -->
+            <section class="dash-section active" id="section-overview">
+                <div class="dash-section-header">
+                    <h1 class="dash-section-title">Welcome back, John 👋</h1>
+                    <p class="dash-section-sub">Here's a summary of your scholarship activity</p>
+                </div>
+
+                <!-- Status Cards -->
+                <div class="status-cards-grid" id="statusCards">
+                    <div class="status-card status-preparing">
+                        <div class="status-card-icon">📝</div>
+                        <div class="status-card-count" id="cnt-preparing">3</div>
+                        <div class="status-card-label">Preparing</div>
+                        <div class="status-card-bar">
+                            <div class="status-bar-fill" style="width:43%"></div>
+                        </div>
+                    </div>
+
+                    <div class="status-card status-applied">
+                        <div class="status-card-icon">📤</div>
+                        <div class="status-card-count" id="cnt-applied">2</div>
+                        <div class="status-card-label">Applied</div>
+                        <div class="status-card-bar">
+                            <div class="status-bar-fill" style="width:29%"></div>
+                        </div>
+                    </div>
+
+                    <div class="status-card status-interview">
+                        <div class="status-card-icon">🎤</div>
+                        <div class="status-card-count" id="cnt-interview">1</div>
+                        <div class="status-card-label">Interview</div>
+                        <div class="status-card-bar">
+                            <div class="status-bar-fill" style="width:14%"></div>
+                        </div>
+                    </div>
+
+                    <div class="status-card status-accepted">
+                        <div class="status-card-icon">🏆</div>
+                        <div class="status-card-count" id="cnt-accepted">1</div>
+                        <div class="status-card-label">Accepted</div>
+                        <div class="status-card-bar">
+                            <div class="status-bar-fill" style="width:14%"></div>
+                        </div>
+                    </div>
+
+                    <div class="status-card status-rejected">
+                        <div class="status-card-icon">❌</div>
+                        <div class="status-card-count" id="cnt-rejected">0</div>
+                        <div class="status-card-label">Rejected</div>
+                        <div class="status-card-bar">
+                            <div class="status-bar-fill" style="width:0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Row: Progress + Upcoming -->
+                <div class="dash-row-2">
+
+                    <!-- Application Progress -->
+                    <div class="dash-card">
+                        <div class="dash-card-header">
+                            <h3 class="dash-card-title">Application Progress</h3>
+                            <span class="badge badge-primary">7 active</span>
+                        </div>
+                        <div class="progress-list" id="progressList">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Deadlines -->
+                    <div class="dash-card">
+                        <div class="dash-card-header">
+                            <h3 class="dash-card-title">Upcoming Deadlines</h3>
+                            <span class="badge badge-danger">3 urgent</span>
+                        </div>
+                        <div class="deadline-list" id="deadlineList">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Feed -->
+                <div class="dash-card" style="margin-top:24px;">
+                    <div class="dash-card-header">
+                        <h3 class="dash-card-title">Recent Activity</h3>
+                    </div>
+                    <div class="activity-feed" id="activityFeed">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ████ SECTION: APPLICATIONS ████ -->
+            <section class="dash-section" id="section-applications">
+                <div class="dash-section-header">
+                    <h1 class="dash-section-title">My Applications</h1>
+                    <a href="../search.html" class="btn btn-primary btn-sm">+ Add New</a>
+                </div>
+
+                <!-- Filters -->
+                <div class="table-filters">
+                    <div class="table-search-wrap">
+                        <span>🔍</span>
+                        <input type="text" id="tableSearch" placeholder="Search scholarships..."
+                            oninput="filterTable()" />
+                    </div>
+                    <select id="tableStatusFilter" class="form-control" style="width:auto;" onchange="filterTable()">
+                        <option value="">All Status</option>
+                        <option value="Preparing">Preparing</option>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Accepted">Accepted</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <!-- Applications Table -->
+                <div class="table-wrap">
+                    <table class="app-table" id="appTable">
+                        <thead>
+                            <tr>
+                                <th>Scholarship</th>
+                                <th>Country</th>
+                                <th>Degree</th>
+                                <th>Deadline</th>
+                                <th>Progress</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appTableBody">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ████ SECTION: SAVED ████ -->
+            <section class="dash-section" id="section-saved">
+                <div class="dash-section-header">
+                    <h1 class="dash-section-title">Saved Scholarships</h1>
+                    <a href="../search.html" class="btn btn-outline btn-sm">Browse More</a>
+                </div>
+                <div class="saved-grid" id="savedGrid">
+                    <!-- Injected by JS -->
+                </div>
+            </section>
+
+            <!-- ████ SECTION: DEADLINES ████ -->
+            <section class="dash-section" id="section-deadlines">
+                <div class="dash-section-header">
+                    <h1 class="dash-section-title">Deadline Calendar</h1>
+                </div>
+                <div class="deadline-calendar" id="deadlineCalendar">
+                    <!-- Injected by JS -->
+                </div>
+            </section>
+
+            <!-- ████ SECTION: PROFILE ████ -->
+            <section class="dash-section" id="section-profile">
+                <div class="dash-section-header">
+                    <h1 class="dash-section-title">My Profile</h1>
+                    <button class="btn btn-primary btn-sm" onclick="showToast('Profile saved!','success')">Save
+                        Changes</button>
+                </div>
+                <div class="profile-layout">
+                    <div class="profile-card">
+                        <div class="profile-avatar-wrap">
+                            <div class="profile-big-avatar">JD</div>
+                            <button class="profile-avatar-edit btn btn-outline btn-sm"
+                                onclick="showToast('Upload photo feature coming soon','info')">Change Photo</button>
+                        </div>
+                        <div class="profile-form">
+                            <div class="profile-form-row">
+                                <div class="form-group">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" value="John" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" value="Doe" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" value="j.doe@email.com" />
+                            </div>
+                            <div class="profile-form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Nationality</label>
+                                    <select class="form-control">
+                                        <option>🇿🇦 South Africa</option>
+                                        <option>🇳🇬 Nigeria</option>
+                                        <option>🇬🇭 Ghana</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Current Degree</label>
+                                    <select class="form-control">
+                                        <option>Bachelor's</option>
+                                        <option selected>Master's</option>
+                                        <option>PhD</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Field of Study</label>
+                                <select class="form-control">
+                                    <option>STEM</option>
+                                    <option selected>Engineering</option>
+                                    <option>Business</option>
+                                    <option>Medicine</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Bio</label>
+                                <textarea class="form-control" rows="3"
+                                    style="resize:vertical;">Passionate engineer seeking international opportunities in renewable energy and sustainable technology.</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ████ SECTION: SETTINGS ████ -->
+            <section class="dash-section" id="section-settings">
+                <div class="dash-section-header">
+                    <h1 class="dash-section-title">Settings</h1>
+                </div>
+                <div class="settings-list">
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Notifications</h3>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Deadline Reminders</div>
+                                <div class="setting-desc">Get notified 7 and 3 days before deadlines</div>
+                            </div>
+                            <label class="toggle"><input type="checkbox" checked
+                                    onchange="showToast('Settings saved','success')"><span
+                                    class="toggle-knob"></span></label>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Application Status Updates</div>
+                                <div class="setting-desc">Email when your application status changes</div>
+                            </div>
+                            <label class="toggle"><input type="checkbox" checked
+                                    onchange="showToast('Settings saved','success')"><span
+                                    class="toggle-knob"></span></label>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">New Scholarship Alerts</div>
+                                <div class="setting-desc">Weekly digest of new scholarships matching your profile</div>
+                            </div>
+                            <label class="toggle"><input type="checkbox"
+                                    onchange="showToast('Settings saved','success')"><span
+                                    class="toggle-knob"></span></label>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Privacy</h3>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Public Profile</div>
+                                <div class="setting-desc">Allow scholarship providers to view your profile</div>
+                            </div>
+                            <label class="toggle"><input type="checkbox"
+                                    onchange="showToast('Settings saved','success')"><span
+                                    class="toggle-knob"></span></label>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Account</h3>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Change Password</div>
+                                <div class="setting-desc">Update your login password</div>
+                            </div>
+                            <button class="btn btn-outline btn-sm"
+                                onclick="showToast('Password reset email sent','success')">Change</button>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Delete Account</div>
+                                <div class="setting-desc">Permanently delete your account and all data</div>
+                            </div>
+                            <button class="btn btn-sm"
+                                style="background:#FEE2E2;color:#991B1B;border:1.5px solid #FECACA;"
+                                onclick="showToast('Please contact support to delete your account','warning')">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../main.js"></script>
+    <script src="../dashboard.js"></script>
+</body>
+
+</html>

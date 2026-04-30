@@ -538,6 +538,101 @@
 <!-- Toast Container -->
 <div class="toast-container" id="toastContainer"></div>
 
+<!-- ═══════════════════════════════════════════════════════
+     LOGIN MODAL
+═══════════════════════════════════════════════════════ -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal('loginModal')">&times;</span>
+    <h2 class="modal-title">Welcome Back</h2>
+    <p class="modal-subtitle">Log in to your ScholarshipFinder account</p>
+    
+    <form class="auth-form" id="loginForm">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-control" placeholder="your@email.com" required>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" placeholder="Enter your password" required>
+      </div>
+      
+      <div class="form-options">
+        <label class="checkbox-label">
+          <input type="checkbox"> Remember me
+        </label>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+      
+      <button type="submit" class="btn btn-primary w-100">Log In</button>
+      
+      <div class="auth-divider">
+        <span>or</span>
+      </div>
+      
+      <button type="button" class="btn btn-outline w-100" onclick="showSignup()">
+        Create New Account
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SIGNUP MODAL
+═══════════════════════════════════════════════════════ -->
+<div id="signupModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal('signupModal')">&times;</span>
+    <h2 class="modal-title">Join ScholarshipFinder</h2>
+    <p class="modal-subtitle">Create your free account to start applying</p>
+    
+    <form class="auth-form" id="signupForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-control" placeholder="John" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-control" placeholder="Doe" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-control" placeholder="your@email.com" required>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" placeholder="Create a password" required>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" placeholder="Confirm your password" required>
+      </div>
+      
+      <div class="form-options">
+        <label class="checkbox-label">
+          <input type="checkbox" required> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+        </label>
+      </div>
+      
+      <button type="submit" class="btn btn-primary w-100">Create Account</button>
+      
+      <div class="auth-divider">
+        <span>or</span>
+      </div>
+      
+      <button type="button" class="btn btn-outline w-100" onclick="showLogin()">
+        Already have an account?
+      </button>
+    </form>
+  </div>
+</div>
+
 <script src="main.js"></script>
 <script src="home.js"></script>
 </body>

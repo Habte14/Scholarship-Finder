@@ -311,6 +311,177 @@ const SCHOLARSHIPS = [
 window.SCHOLARSHIPS = SCHOLARSHIPS;
 window.showToast = showToast;
 
+// ── Modal Functions ──
+function showModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (modal) {
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    modal.style.animation = 'modalFadeIn 0.3s ease-out';
+  }
+}
+
+function closeModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (modal) {
+    modal.style.animation = 'modalFadeOut 0.2s ease-in';
+    setTimeout(() => {
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }, 200);
+  }
+}
+
+function showLogin() {
+  closeModal('signupModal');
+  setTimeout(() => showModal('loginModal'), 200);
+}
+
+function showSignup() {
+  closeModal('loginModal');
+  setTimeout(() => showModal('signupModal'), 200);
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+  if (event.target.classList.contains('modal')) {
+    closeModal(event.target.id);
+  }
+}
+
+// Form validation and interactivity
+document.addEventListener('DOMContentLoaded', () => {
+  const loginForm = document.getElementById('loginForm');
+  const signupForm = document.getElementById('signupForm');
+
+  // Real-time validation
+  function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+  }
+
+  function validatePassword(password) {
+    return password.length >= 6;
+  }
+
+  function showFieldError(input, message) {
+    input.style.borderColor = '#dc3545';
+    input.style.boxShadow = '0 0 0 3px rgba(220, 53, 69, 0.1)';
+    let errorEl = input.nextElementSibling;
+    if (!errorEl || !errorEl.classList.contains('field-error')) {
+      errorEl = document.createElement('div');
+      errorEl.className = 'field-error';
+      errorEl.style.cssText = 'color: #dc3545; font-size: 0.8rem; margin-top: 4px;';
+      input.parentNode.insertBefore(errorEl, input.nextSibling);
+    }
+    errorEl.textContent = message;
+  }
+
+  function clearFieldError(input) {
+    input.style.borderColor = '#e9ecef';
+    input.style.boxShadow = 'none';
+    const errorEl = input.nextElementSibling;
+    if (errorEl && errorEl.classList.contains('field-error')) {
+      errorEl.remove();
+    }
+  }
+
+  // Add validation to inputs
+  document.querySelectorAll('.auth-form input').forEach(input => {
+    input.addEventListener('blur', function() {
+      if (this.type === 'email' && this.value && !validateEmail(this.value)) {
+        showFieldError(this, 'Please enter a valid email address');
+      } else if (this.type === 'password' && this.value && !validatePassword(this.value)) {
+        showFieldError(this, 'Password must be at least 6 characters');
+      } else if (this.value) {
+        clearFieldError(this);
+      }
+    });
+
+    input.addEventListener('input', function() {
+      if (this.value) clearFieldError(this);
+    });
+  });
+
+  // Handle form submissions
+  if (loginForm) {
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = loginForm.querySelector('input[type="email"]').value;
+      const password = loginForm.querySelector('input[type="password"]').value;
+
+      if (!validateEmail(email) || !validatePassword(password)) {
+        showToast('Please fill in all fields correctly', 'error');
+        return;
+      }
+
+      const btn = loginForm.querySelector('.auth-btn');
+      const originalText = btn.textContent;
+      btn.textContent = 'Signing in...';
+      btn.disabled = true;
+
+      // Simulate API call
+      setTimeout(() => {
+        showToast('Login successful! Welcome back.', 'success');
+        closeModal('loginModal');
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }, 1500);
+    });
+  }
+
+  if (signupForm) {
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const firstName = signupForm.querySelector('input[placeholder="First Name"]').value;
+      const lastName = signupForm.querySelector('input[placeholder="Last Name"]').value;
+      const email = signupForm.querySelector('input[type="email"]').value;
+      const password = signupForm.querySelector('input[type="password"]').value;
+
+      if (!firstName || !lastName || !validateEmail(email) || !validatePassword(password)) {
+        showToast('Please fill in all fields correctly', 'error');
+        return;
+      }
+
+      const btn = signupForm.querySelector('.auth-btn');
+      const originalText = btn.textContent;
+      btn.textContent = 'Creating account...';
+      btn.disabled = true;
+
+      // Simulate API call
+      setTimeout(() => {
+        showToast('Account created successfully! Welcome aboard.', 'success');
+        closeModal('signupModal');
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }, 2000);
+    });
+  }
+
+  // Handle nav links
+  document.querySelectorAll('a[href="#login"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      showLogin();
+    });
+  });
+
+  document.querySelectorAll('a[href="#signup"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      showSignup();
+    });
+  });
+
+  // Add close button handlers
+  document.querySelectorAll('.modal-close, .close').forEach(closeBtn => {
+    closeBtn.addEventListener('click', () => {
+      const modal = closeBtn.closest('.modal');
+      if (modal) closeModal(modal.id);
+    });
+  });
+});
+
 // ── Smooth Scroll for anchor links ──
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {

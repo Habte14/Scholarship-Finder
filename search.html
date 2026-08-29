@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search scholarships — ScholarshipFinder</title>
+  <meta name="description" content="Filter scholarships by country, degree, field, funding, and deadline. Sort by match, urgency, or award value." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="search.css" />
+</head>
+<body>
+  <div id="app-chrome"></div>
+  <main id="main">
+    <div class="page-hero">
+      <div class="container search-head">
+        <div>
+          <h1 class="page-title">Find your scholarship</h1>
+          <p class="text-muted">Showing <strong id="resultCount">0</strong> awards · filters stay in the URL so you can share a shortlist</p>
+        </div>
+        <div class="search-box">
+          <input id="topSearch" type="search" placeholder="Search title, organization, or field" />
+          <button class="btn btn-primary" id="applySearch">Search</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container search-layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <h3>Filters</h3>
+          <button class="btn btn-ghost btn-sm" id="clearBtn">Clear</button>
+        </div>
+        <div class="active-tags" id="activeTags"></div>
+
+        <details open>
+          <summary>Country</summary>
+          <div id="countryList" class="check-list"></div>
+        </details>
+        <details open>
+          <summary>Degree</summary>
+          <div id="degreeList" class="check-list"></div>
+        </details>
+        <details open>
+          <summary>Field</summary>
+          <div id="fieldList" class="check-list"></div>
+        </details>
+        <details open>
+          <summary>Funding</summary>
+          <label class="check"><input type="checkbox" name="funding" value="full"> Fully funded</label>
+          <label class="check"><input type="checkbox" name="funding" value="partial"> Partial</label>
+        </details>
+        <details>
+          <summary>Deadline</summary>
+          <label class="check"><input type="radio" name="deadline" value="" checked> Any time</label>
+          <label class="check"><input type="radio" name="deadline" value="30"> Next 30 days</label>
+          <label class="check"><input type="radio" name="deadline" value="90"> Next 3 months</label>
+          <label class="check"><input type="radio" name="deadline" value="180"> Next 6 months</label>
+        </details>
+      </aside>
+
+      <section>
+        <div class="results-controls">
+          <label>Sort
+            <select id="sortBy" class="form-control">
+              <option value="newest">Recently added</option>
+              <option value="match">Best match</option>
+              <option value="deadline">Deadline soonest</option>
+              <option value="amount">Highest award</option>
+            </select>
+          </label>
+          <div class="view-toggle">
+            <button class="view-btn active" data-view="grid" title="Grid">⊞</button>
+            <button class="view-btn" data-view="list" title="List">☰</button>
+          </div>
+        </div>
+        <div class="results-grid" id="resultsGrid"></div>
+        <div class="pagination" id="pagination"></div>
+      </section>
+    </div>
+    <button class="mobile-filter-fab" id="filterFab">Filters</button>
+  </main>
+  <div id="app-footer"></div>
+  <script src="api.js"></script>
+  <script src="main.js"></script>
+  <script src="search.js"></script>
+</body>
+</html>

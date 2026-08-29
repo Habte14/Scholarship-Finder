@@ -1,0 +1,74 @@
+.admin-body { background: #0E1524; color: #F4F0E6; min-height: 100vh; }
+html[data-theme="light"] .admin-body { background: #EFE8DC; color: var(--text-primary); }
+
+.admin-login {
+  min-height: 100vh; display: grid; place-items: center; padding: 24px;
+  background:
+    radial-gradient(700px 360px at 10% 0%, rgba(201,162,39,.18), transparent 50%),
+    radial-gradient(640px 320px at 90% 10%, rgba(74,124,214,.22), transparent 46%),
+    #0E1524;
+}
+.admin-login-card {
+  width: min(440px, 100%);
+  background: #171D29; border: 1px solid #2E374A; border-radius: 22px;
+  padding: 32px 28px; box-shadow: 0 28px 64px rgba(0,0,0,.35);
+}
+.admin-kicker { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: #E4C35A; font-weight: 800; margin-bottom: 8px; }
+.admin-login-card h1 { font-family: var(--serif); font-size: 2rem; margin-bottom: 8px; color: #F7F4EE; }
+.admin-login-card p { color: #C4BDB0; margin-bottom: 22px; }
+.admin-login-card .form-control { background: #222A3B; border-color: #2E374A; color: #F4F0E6; }
+.admin-hint { margin-top: 14px; font-size: .8rem; color: #8E877A; }
+.admin-login-card .forgot-link { color: #E4C35A; }
+.admin-login-card .modal-title { color: #F7F4EE; }
+.admin-login-card .modal-subtitle { color: #C4BDB0; }
+
+.admin-shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.admin-side {
+  background: #121826; border-right: 1px solid #2E374A;
+  padding: 20px 14px; display: flex; flex-direction: column; gap: 16px;
+  position: sticky; top: 0; height: 100vh;
+}
+html[data-theme="light"] .admin-side { background: #12284A; border-color: #1B3A6B; }
+.admin-brand { display: flex; gap: 10px; align-items: center; color: #F7F4EE; font-family: var(--serif); font-weight: 700; }
+.admin-brand small { display: block; font-family: var(--font); font-size: .7rem; color: #E4C35A; letter-spacing: .08em; text-transform: uppercase; }
+.admin-nav { display: grid; gap: 4px; flex: 1; }
+.admin-nav button {
+  text-align: left; border: 0; background: none; color: #C4BDB0;
+  padding: 10px 12px; border-radius: 12px; font-weight: 700;
+}
+.admin-nav button.active, .admin-nav button:hover { background: #1C2740; color: #fff; }
+.admin-staff { color: #C4BDB0; font-size: .82rem; }
+.admin-main { padding: 28px; }
+.admin-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 22px; }
+.admin-top h1 { font-family: var(--serif); font-size: 2rem; }
+.admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.admin-stat {
+  background: #171D29; border: 1px solid #2E374A; border-radius: 16px; padding: 16px;
+}
+html[data-theme="light"] .admin-stat, html[data-theme="light"] .admin-panel { background: var(--bg-card); border-color: var(--border); }
+.admin-stat b { font-family: var(--serif); font-size: 1.7rem; display: block; }
+.admin-stat span { color: var(--text-muted); font-size: .8rem; }
+.admin-panel { background: #171D29; border: 1px solid #2E374A; border-radius: 18px; padding: 16px; overflow: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.admin-table th, .admin-table td { text-align: left; padding: 11px 10px; border-bottom: 1px solid #2E374A; vertical-align: top; }
+html[data-theme="light"] .admin-table th, html[data-theme="light"] .admin-table td { border-color: var(--border-light); }
+.admin-table th { color: #C4BDB0; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; }
+.admin-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.admin-toolbar input, .admin-toolbar select { min-width: 160px; }
+.admin-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.admin-form .full { grid-column: 1 / -1; }
+.admin-danger { color: #F3A3A3; }
+.admin-portal { color: #E4C35A; font-weight: 700; text-decoration: none; }
+.admin-portal:hover { text-decoration: underline; }
+html[data-theme="light"] .admin-portal { color: var(--gold); }
+
+@media (max-width: 900px) {
+  .admin-shell { grid-template-columns: 1fr; }
+  .admin-side { position: static; height: auto; }
+  .admin-nav { grid-template-columns: 1fr 1fr; }
+  .admin-stats, .admin-form { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .admin-stats, .admin-form, .admin-nav { grid-template-columns: 1fr; }
+  .admin-main { padding: 16px; }
+}

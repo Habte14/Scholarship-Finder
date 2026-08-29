@@ -1,0 +1,53 @@
+.crumb { padding: calc(var(--nav-height) + 18px) 0 0; font-size: .85rem; color: var(--text-muted); }
+.crumb a:hover { color: var(--primary); }
+.details-hero { padding: 28px 0 10px; }
+.details-grid { display: grid; grid-template-columns: 1.4fr .7fr; gap: 28px; align-items: start; }
+.details-title { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.15; margin: 10px 0 8px; }
+.quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.quick-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+.quick-item small { display: block; color: var(--text-muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+.action-panel {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+  position: sticky; top: calc(var(--nav-height) + 16px); display: grid; gap: 10px;
+}
+.countdown { text-align: center; background: var(--primary-50); border-radius: 14px; padding: 14px; }
+.countdown b { font-family: var(--serif); font-size: 1.6rem; display: block; }
+.match-box { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+.details-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 32px 0 16px; }
+.details-tab {
+  border: 1px solid var(--border); background: var(--bg-card); border-radius: 99px;
+  padding: 8px 14px; font-weight: 700; color: var(--text-secondary);
+}
+.details-tab.active { background: var(--primary); color: #fff; border-color: transparent; }
+.tab-panel { display: none; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; }
+.tab-panel.active { display: block; animation: rise .3s var(--ease); }
+.info-grid, .benefits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.info-box, .benefit-card, .elig-item, .doc-item {
+  border: 1px solid var(--border-light); border-radius: 14px; padding: 14px; background: var(--bg);
+}
+.elig-item, .doc-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+.doc-item.checked { border-color: var(--success); }
+.elig-marks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.elig-marks button {
+  border: 1px solid var(--border); background: var(--bg-card); border-radius: 99px;
+  padding: 5px 10px; font-size: .78rem; font-weight: 700; color: var(--text-secondary);
+}
+.elig-marks button.on { background: var(--primary); color: #fff; border-color: transparent; }
+.elig-marks button.on.meet { background: var(--success); }
+.elig-marks button.on.no { background: var(--danger); }
+.gap-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.gap-result { margin-top: 16px; }
+.gap-card { border-radius: 14px; padding: 16px; border: 1px solid var(--border); }
+.gap-card.ok { background: var(--accent-soft); }
+.gap-card.warn { background: var(--primary-50); }
+.gap-card b { font-family: var(--serif); font-size: 1.4rem; display: block; margin: 4px 0; }
+@media (max-width: 700px) { .gap-form { grid-template-columns: 1fr; } }
+.highlight { margin-top: 16px; padding: 16px; border-radius: 14px; background: var(--accent-soft); }
+.process { display: grid; gap: 14px; }
+.timeline-item { display: grid; grid-template-columns: 36px 1fr; gap: 12px; }
+.timeline-dot { width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 800; }
+html[data-theme="dark"] .timeline-dot { color: #10141D; background: var(--accent); }
+@media (max-width: 900px) {
+  .details-grid, .info-grid, .benefits-grid { grid-template-columns: 1fr; }
+  .action-panel { position: static; }
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarshipFinder — Find funding that actually fits</title>
+  <meta name="description" content="Search scholarships by country, degree, and field. See a match score, compare awards, and track every deadline in one calm student workspace." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home.css" />
+  <script>try{const t=JSON.parse(localStorage.getItem('sf_user_v1')||'{}').settings;if(t&&t.theme)document.documentElement.dataset.theme=t.theme}catch(e){}</script>
+</head>
+<body>
+  <div id="app-chrome"></div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-aurora"></div>
+      <div class="hero-grid"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="hero-badge reveal">A student workspace, not another noisy directory</div>
+          <h1 class="hero-title reveal d1">Find funding you can<br><em>actually apply for</em></h1>
+          <p class="hero-sub reveal d2">Filter by country, degree, and field. Get a match score from your profile. Save, compare, and track applications before a deadline sneaks up.</p>
+
+          <div class="hero-search reveal d3" id="heroSearch">
+            <input id="heroSearchInput" type="search" placeholder="Try Chevening, Germany, fully funded master’s…" autocomplete="off" />
+            <button class="btn btn-gold" id="heroSearchBtn">Search</button>
+            <div class="suggest" id="suggestBox" hidden></div>
+          </div>
+          <div class="hero-filters reveal d4">
+            <select id="filterCountry" class="filter-pill"></select>
+            <select id="filterDegree" class="filter-pill">
+              <option value="">Any degree</option>
+              <option value="bachelor">Bachelor's</option>
+              <option value="master">Master's</option>
+              <option value="phd">PhD</option>
+              <option value="postdoc">Postdoc</option>
+            </select>
+            <select id="filterField" class="filter-pill"></select>
+          </div>
+          <div class="hero-stats reveal d5">
+            <div><strong data-count="20">0</strong><span>Curated awards</span></div>
+            <div><strong data-count="13">0</strong><span>Host countries</span></div>
+            <div><strong>Match</strong><span>scores from your profile</span></div>
+            <div><strong>Local</strong><span>until the backend ships</span></div>
+          </div>
+        </div>
+        <aside class="hero-stage reveal d3">
+          <div class="stage-card">
+            <div class="stage-kicker">This week on your desk</div>
+            <div class="stage-row"><span>Chevening</span><b>Interview</b></div>
+            <div class="stage-row"><span>Erasmus Mundus</span><b>Applied</b></div>
+            <div class="stage-row urgent"><span>Australia Awards</span><b>54 days</b></div>
+            <div class="stage-meter"><i style="width:68%"></i></div>
+            <p>Profile completeness unlocks better matches.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Featured</div>
+          <h2 class="section-title">Awards worth opening this month</h2>
+          <p class="section-subtitle">Hand-picked listings with real deadlines. Filter by region or field — then open the ones that fit.</p>
+        </div>
+        <div class="category-tabs" id="categoryTabs">
+          <button class="cat-tab active" data-cat="all">All</button>
+          <button class="cat-tab" data-cat="us">USA</button>
+          <button class="cat-tab" data-cat="uk">UK</button>
+          <button class="cat-tab" data-cat="eu">Europe</button>
+          <button class="cat-tab" data-cat="asia">Asia</button>
+          <button class="cat-tab" data-cat="stem">STEM</button>
+          <button class="cat-tab" data-cat="full">Fully funded</button>
+        </div>
+        <div class="scholarships-grid" id="featuredGrid"></div>
+        <div class="text-center mt-4" style="margin-top:36px">
+          <a class="btn btn-outline btn-lg" href="search.html">Browse the full catalogue</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how-section" id="how">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">How it works</div>
+          <h2 class="section-title">Search. Judge fit. Stay on time.</h2>
+        </div>
+        <div class="steps">
+          <article><span>01</span><h3>Search with intent</h3><p>Country, degree, field, funding, and deadline — not a wall of 50,000 fake listings.</p></article>
+          <article><span>02</span><h3>Score the fit</h3><p>Your profile produces a match score so you spend evenings on awards you can defend.</p></article>
+          <article><span>03</span><h3>Track the work</h3><p>Save, compare three side by side, tick documents, and move status from preparing to accepted.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--bg-white)">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Fields</div>
+          <h2 class="section-title">Start from what you study</h2>
+        </div>
+        <div class="fields-grid" id="fieldsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+      <div class="container quiz-wrap">
+        <div>
+          <div class="section-tag">Quick fit</div>
+          <h2 class="section-title" style="text-align:left">30-second eligibility sketch</h2>
+          <p class="section-subtitle" style="margin:0">Answer three questions. We’ll jump you to a filtered shortlist — no account required.</p>
+        </div>
+        <form id="quizForm" class="quiz-card">
+          <label class="form-label">I want to study</label>
+          <select class="form-control" name="degree">
+            <option value="master">A master's</option>
+            <option value="phd">A PhD</option>
+            <option value="bachelor">A bachelor's</option>
+            <option value="postdoc">A postdoc</option>
+          </select>
+          <label class="form-label">In</label>
+          <select class="form-control" name="field" id="quizField"></select>
+          <label class="form-label">I need</label>
+          <select class="form-control" name="funding">
+            <option value="full">Mostly full funding</option>
+            <option value="">Any funding type</option>
+            <option value="partial">Partial is fine</option>
+          </select>
+          <button class="btn btn-primary w-100" type="submit">Show my shortlist</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Guides</div>
+          <h2 class="section-title">Advice that belongs next to the search box</h2>
+        </div>
+        <div class="guide-grid" id="homeGuides"></div>
+        <div class="text-center" style="margin-top:28px"><a class="btn btn-ghost" href="guides.html">All guides →</a></div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="container faq-wrap">
+        <div>
+          <div class="section-tag">FAQ</div>
+          <h2 class="section-title" style="text-align:left">Straight answers</h2>
+        </div>
+        <div id="faqList"></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
+          <h2>Keep the work in one place</h2>
+          <p>Create a student account to save matches, compare awards, and get deadline alerts. Admin tools come later.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-gold btn-lg" href="#signup" data-auth="signup">Create free account</a>
+          <a class="btn btn-white btn-lg" href="search.html">Browse first</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+  <script src="api.js?v=2"></script>
+  <script src="main.js?v=2"></script>
+  <script src="home.js?v=2"></script>
+</body>
+</html>

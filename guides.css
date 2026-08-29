@@ -1,0 +1,9 @@
+.page-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); margin: 8px 0 12px; }
+.guide-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.guide-article {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+.guide-article h2 { font-family: var(--serif); font-size: 1.4rem; margin: 10px 0 8px; }
+.guide-article p { color: var(--text-secondary); }
+@media (max-width: 720px) { .guide-layout { grid-template-columns: 1fr; } }

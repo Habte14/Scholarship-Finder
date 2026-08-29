@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Application guides — ScholarshipFinder</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="guides.css" />
+</head>
+<body>
+  <div id="app-chrome"></div>
+  <main id="main" class="page-hero" style="padding-bottom:80px">
+    <div class="container">
+      <div class="section-tag">Guides</div>
+      <h1 class="page-title">The work around the application</h1>
+      <p class="text-muted" style="max-width:560px;margin-bottom:32px">Short, practical notes you can use the same week you shortlist an award. Not a blog of recycled tips.</p>
+      <div class="guide-layout">
+        <article class="guide-article" id="essay">
+          <span class="badge badge-gold">Essays</span>
+          <h2>Write like a specific person</h2>
+          <p>Open with a decision you made, not “I have always been passionate.” One paragraph for the problem, one for what you did, one for what you learned, one for why this country and this course. Cut any sentence you could paste into another scholarship.</p>
+        </article>
+        <article class="guide-article" id="refs">
+          <span class="badge badge-gold">References</span>
+          <h2>Make it easy to praise you</h2>
+          <p>Ask three weeks early. Send a one-page brief: deadline, award name, two stories they witnessed, and the form link. A vague “would you write me a letter?” produces a vague letter.</p>
+        </article>
+        <article class="guide-article" id="deadlines">
+          <span class="badge badge-gold">Planning</span>
+          <h2>Work backwards 90 days</h2>
+          <p>Tests and transcripts move slower than essays. Put the official deadline in your tracker, then set personal gates at 30, 14, and 3 days. If two awards share a document, prepare it once.</p>
+        </article>
+        <article class="guide-article" id="interviews">
+          <span class="badge badge-gold">Interviews</span>
+          <h2>Rehearse the hard questions</h2>
+          <p>Why you, why now, why this country, what happens if you fail, and how you will return. Answer in stories with a beginning and an end. Do not memorize a speech.</p>
+        </article>
+        <article class="guide-article" id="eligibility">
+          <span class="badge badge-gold">Fit</span>
+          <h2>Read the rules like a reviewer</h2>
+          <p>Citizenship, work-hour minimums, age caps, and “must return home” clauses kill more applications than weak essays. If a rule is fuzzy, treat it as a no until the official FAQ says otherwise.</p>
+        </article>
+        <article class="guide-article" id="funding">
+          <span class="badge badge-gold">Money</span>
+          <h2>Know what “full” still misses</h2>
+          <p>Visa fees, deposits, family costs, and a second year are often outside the package. Compare awards on the compare page before you invest two weekends in essays.</p>
+        </article>
+      </div>
+    </div>
+  </main>
+  <div id="app-footer"></div>
+  <script src="api.js"></script>
+  <script src="main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      SF.ready.then(() => {
+        SF.mountChrome('guides');
+        const id = location.hash.slice(1);
+        if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>

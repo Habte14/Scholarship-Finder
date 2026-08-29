@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student dashboard — ScholarshipFinder</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body class="dash-page">
+  <div id="app-chrome"></div>
+  <main id="main" class="dashboard-root">
+    <aside class="dash-sidebar">
+      <div class="dash-user" id="dashUser"></div>
+      <nav class="dash-nav">
+        <button class="dash-nav-item active" data-section="overview">Overview</button>
+        <button class="dash-nav-item" data-section="applications">Applications <span class="count" id="appCount">0</span></button>
+        <button class="dash-nav-item" data-section="saved">Saved <span class="count" id="savedCount">0</span></button>
+        <button class="dash-nav-item" data-section="pack">Document pack</button>
+        <button class="dash-nav-item" data-section="progress">Progress</button>
+        <button class="dash-nav-item" data-section="notes">Notes</button>
+        <button class="dash-nav-item" data-section="deadlines">Deadlines</button>
+        <button class="dash-nav-item" data-section="recommended">For you</button>
+        <button class="dash-nav-item" data-section="profile">Profile</button>
+        <button class="dash-nav-item" data-section="settings">Settings</button>
+      </nav>
+      <a class="btn btn-gold btn-sm w-100" href="essay.html">Essay studio</a>
+      <a class="btn btn-primary btn-sm w-100" href="search.html">Find more awards</a>
+    </aside>
+    <div class="dash-main" id="dashMain"></div>
+  </main>
+  <div id="app-footer"></div>
+  <script src="api.js?v=2"></script>
+  <script src="main.js?v=2"></script>
+  <script src="dashboard.js?v=2"></script>
+</body>
+</html>

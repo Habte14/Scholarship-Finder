@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Essay studio — ScholarshipFinder</title>
+  <script src="theme-boot.js"></script>
+  <link rel="icon" type="image/svg+xml" href="logo-mark.svg" />
+  <link rel="apple-touch-icon" href="logo-mark.png" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="dashboard.css" />
   <link rel="stylesheet" href="essay.css" />
@@ -15,10 +18,10 @@
       <div class="dash-user" id="essayUser"></div>
       <p class="essay-side-kicker">Essay studio</p>
       <nav class="dash-nav">
-        <button class="dash-nav-item active" data-sec="studio">Write a draft</button>
+        <button class="dash-nav-item active" data-tour="essay-studio" data-sec="studio">Write a draft</button>
         <button class="dash-nav-item" data-sec="guidance">How to write</button>
-        <button class="dash-nav-item" data-sec="samples">Sample essays</button>
-        <button class="dash-nav-item" data-sec="coach">Free coach</button>
+        <button class="dash-nav-item" data-tour="essay-samples" data-sec="samples">Sample essays</button>
+        <button class="dash-nav-item" data-tour="essay-coach" data-sec="coach">Free coach</button>
         <button class="dash-nav-item" data-sec="drafts">My drafts</button>
         <button class="dash-nav-item" data-sec="premium">1:1 Premium</button>
       </nav>
@@ -27,9 +30,9 @@
     <div class="dash-main" id="essayMain"></div>
   </main>
   <div id="app-footer"></div>
-  <script src="api.js?v=2"></script>
-  <script src="main.js?v=2"></script>
-  <script src="server/essay-lab.js?v=2"></script>
-  <script src="essay.js?v=2"></script>
+  <script src="api.js?v=3"></script>
+  <script src="main.js?v=3"></script>
+  <script src="server/essay-lab.js?v=3"></script>
+  <script src="essay.js?v=3"></script>
 </body>
 </html>

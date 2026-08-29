@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
       degree: document.getElementById('filterDegree').value,
       field: document.getElementById('filterField').value
     });
-    location.href = `search.html?${params}`;
+    (window.sfGo || ((h) => { location.href = h; }))(`search.html?${params}`);
   };
   document.getElementById('heroSearchBtn').onclick = goSearch;
   document.getElementById('heroSearchInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') goSearch(); });
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!hits.length) { box.hidden = true; return; }
     box.hidden = false;
     box.innerHTML = hits.map((s) => `<button type="button" data-id="${s.id}"><strong>${s.title}</strong><div class="text-muted">${s.countryLabel} · ${s.degreeLabel}</div></button>`).join('');
-    box.querySelectorAll('button').forEach((b) => b.onclick = () => { location.href = `details.html?id=${b.dataset.id}`; });
+    box.querySelectorAll('button').forEach((b) => b.onclick = () => { (window.sfGo || ((h) => { location.href = h; }))(`details.html?id=${b.dataset.id}`); });
   });
   document.addEventListener('click', (e) => { if (!e.target.closest('#heroSearch')) box.hidden = true; });
 
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const fd = new FormData(e.target);
     const p = new URLSearchParams({ degree: fd.get('degree'), field: fd.get('field'), funding: fd.get('funding') });
-    location.href = `search.html?${p}`;
+    (window.sfGo || ((h) => { location.href = h; }))(`search.html?${p}`);
   };
 
   const stats = document.querySelectorAll('[data-count]');

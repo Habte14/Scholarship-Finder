@@ -38,8 +38,10 @@ document.addEventListener('DOMContentLoaded', () => {
       body: ''
     };
     const chat = [
-      { who: 'bot', text: 'I am the free essay coach. Ask about openings, Chevening, UK vs US tone, or paste a draft and say “review this”.' }
+      { who: 'bot', text: 'I am the free essay coach. Ask a question, paste a draft and say “review this”, or start a guided session. I will walk you through opening, proof, fit, and the job after the degree.' }
     ];
+    const guideAnswers = {};
+    let guiding = false;
     let sampleId = lab.samples[0]?.id || '';
 
     function words(text) {
@@ -138,14 +140,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (sec === 'coach') {
         main.innerHTML = `
           <h1 class="dash-title">Free essay coach</h1>
-          <p class="text-muted">No API key and no fee. It uses writing rules plus a review of whatever is in your studio draft. It is not ChatGPT and not a human mentor.</p>
+          <p class="text-muted">A guided writing tutor in the app. No API key. Start a session and it asks one question at a time, then gives a four-part plan. You can still paste a draft for a review.</p>
           <div class="dash-card">
             <div class="coach-log" id="coachLog">
               ${chat.map((m) => `<div class="coach-bubble ${m.who}">${esc(m.text)}</div>`).join('')}
             </div>
             <div class="essay-meta">
-              <div class="form-group" style="flex:1"><input class="form-control" id="coachQ" placeholder="e.g. How should I open a Chevening essay?"></div>
-              <button class="btn btn-primary" id="askCoach">Ask</button>
+              <div class="form-group" style="flex:1"><input class="form-control" id="coachQ" placeholder="${guiding ? 'Answer the question above' : 'e.g. How should I open a Chevening essay?'}"></div>
+              <button class="btn btn-primary" id="askCoach">${guiding ? 'Reply' : 'Ask'}</button>
+              <button class="btn btn-gold" id="startGuide">${guiding ? 'Restart guide' : 'Start guided session'}</button>
             </div>
           </div>`;
         const log = document.getElementById('coachLog');
@@ -156,11 +159,29 @@ document.addEventListener('DOMContentLoaded', () => {
           if (!q) return;
           box.value = '';
           chat.push({ who: 'me', text: q });
+          if (guiding && window.EssayLab && EssayLab.guideReply) {
+            const steps = EssayLab.GUIDE_STEPS || [];
+            const missing = steps.find((step) => !guideAnswers[step.id]);
+            if (missing) guideAnswers[missing.id] = q;
+            const result = EssayLab.guideReply(guideAnswers);
+            (result.replies || []).forEach((text) => chat.push({ who: 'bot', text }));
+            if (!result.next) guiding = false;
+            paint('coach');
+            return;
+          }
           await askCoach(q, draft.body);
           paint('coach');
         };
         document.getElementById('askCoach').onclick = send;
         document.getElementById('coachQ').onkeydown = (e) => { if (e.key === 'Enter') send(); };
+        document.getElementById('startGuide').onclick = () => {
+          Object.keys(guideAnswers).forEach((k) => { delete guideAnswers[k]; });
+          guiding = true;
+          chat.push({ who: 'me', text: 'Start a guided session' });
+          const first = window.EssayLab && EssayLab.guideReply ? EssayLab.guideReply(guideAnswers) : { replies: ['Name the award this draft is for.'] };
+          (first.replies || []).forEach((text) => chat.push({ who: 'bot', text }));
+          paint('coach');
+        };
       }
 
       if (sec === 'drafts') {

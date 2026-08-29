@@ -36,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="admin-login">
         <div class="admin-login-card">
           <div class="admin-kicker">Staff only</div>
+          <div style="margin-bottom:14px">${SF.brandMark ? SF.brandMark() : ''}</div>
           <div id="adminAuthRoot">
             <h1>Admin frontend</h1>
             <p>Separate console from the student app. Catalogue edits you save here appear on the student site.</p>
@@ -97,8 +98,8 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="admin-shell">
         <aside class="admin-side">
           <div class="admin-brand">
-            <span class="nav-logo-mark">✦</span>
-            <div>ScholarshipFinder<small>Admin frontend</small></div>
+            ${SF.brandMark ? SF.brandMark() : '<img class="brand-mark" src="logo-mark.svg" alt="" width="40" height="40">'}
+            <div>Scholarship<span style="color:#E4C35A">Finder</span><small>Admin frontend</small></div>
           </div>
           <nav class="admin-nav">
             <button data-sec="overview" class="${section === 'overview' ? 'active' : ''}">Overview</button>

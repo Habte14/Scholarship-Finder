@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ScholarshipFinder — Find funding that actually fits</title>
   <meta name="description" content="Search scholarships by country, degree, and field. See a match score, compare awards, and track every deadline in one calm student workspace." />
+  <script src="theme-boot.js"></script>
+  <link rel="icon" type="image/svg+xml" href="logo-mark.svg" />
+  <link rel="apple-touch-icon" href="logo-mark.png" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="home.css" />
-  <script>try{const t=JSON.parse(localStorage.getItem('sf_user_v1')||'{}').settings;if(t&&t.theme)document.documentElement.dataset.theme=t.theme}catch(e){}</script>
 </head>
 <body>
   <div id="app-chrome"></div>
@@ -169,8 +171,9 @@
   </main>
 
   <div id="app-footer"></div>
-  <script src="api.js?v=2"></script>
-  <script src="main.js?v=2"></script>
-  <script src="home.js?v=2"></script>
+  <script src="api.js?v=3"></script>
+  <script src="main.js?v=3"></script>
+  <script src="tour.js?v=4" data-sf-tour="1"></script>
+  <script src="home.js?v=3"></script>
 </body>
 </html>

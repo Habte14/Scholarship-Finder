@@ -222,6 +222,31 @@ function answerCoach(message, draft) {
   return hits.slice(0, 8);
 }
 
-const EssayLab = { GUIDES, SAMPLES, reviewDraft, answerCoach };
+const GUIDE_STEPS = [
+  { id: 'award', ask: 'Which scholarship or university is this draft for?', tip: 'Name the award, not “a UK master’s”.' },
+  { id: 'scene', ask: 'What decision will you open with?', tip: 'A Tuesday you acted, with a place and a time.' },
+  { id: 'proof', ask: 'What number or before/after can you prove?', tip: 'People, hours, money, or a process that outlived you.' },
+  { id: 'fit', ask: 'Why this course — which person, lab, or module?', tip: 'A proper noun a reviewer can look up.' },
+  { id: 'after', ask: 'What job or project in year three?', tip: 'An organisation and a deliverable, not “give back”.' }
+];
+
+function guideReply(answers) {
+  const missing = GUIDE_STEPS.filter((step) => !String(answers[step.id] || '').trim());
+  if (missing[0]) {
+    return { next: missing[0], replies: [missing[0].ask, missing[0].tip] };
+  }
+  return {
+    next: null,
+    replies: [
+      `Opening: start on “${answers.scene}” — one paragraph, then why it still needs ${answers.award}.`,
+      `Proof: put “${answers.proof}” in the second block so it is not only a claim.`,
+      `Fit: name “${answers.fit}” instead of praising the country.`,
+      `Close: “${answers.after}” is the return plan. Cut any line that does not serve those four moves.`,
+      'Paste a draft and say “review this” if you want notes on the words you already have.'
+    ]
+  };
+}
+
+const EssayLab = { GUIDES, SAMPLES, reviewDraft, answerCoach, GUIDE_STEPS, guideReply };
 if (typeof module === 'object' && module.exports) module.exports = EssayLab;
 if (typeof window !== 'undefined') window.EssayLab = EssayLab;

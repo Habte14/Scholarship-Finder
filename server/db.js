@@ -158,10 +158,16 @@ async function init() {
     await pool.query(sql);
   }
 
-  try {
-    await pool.query('ALTER TABLE users ADD COLUMN avatar MEDIUMTEXT');
-  } catch (err) {
-    if (!/Duplicate column/i.test(err.message)) throw err;
+  const alters = [
+    'ALTER TABLE users ADD COLUMN avatar MEDIUMTEXT',
+    'ALTER TABLE users ADD COLUMN settings_json TEXT'
+  ];
+  for (const sql of alters) {
+    try {
+      await pool.query(sql);
+    } catch (err) {
+      if (!/Duplicate column/i.test(err.message)) throw err;
+    }
   }
 
   const [[{ n }]] = await pool.query('SELECT COUNT(*) AS n FROM scholarships');

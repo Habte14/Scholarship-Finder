@@ -247,6 +247,8 @@
     state.notes = me.notes || [];
     state.essays = me.essays || [];
     state.journey = me.journey || null;
+    if (me.settings) state.settings = { ...state.settings, ...me.settings };
+    if (me.activity) state.activity = me.activity;
     save();
   }
 
@@ -331,8 +333,8 @@
     { q: 'Is ScholarshipFinder free for students?', a: 'Yes. Browse, save, compare, and track applications at no cost. An account just keeps your shortlist and deadlines in one place.' },
     { q: 'Do you submit applications for me?', a: 'No. We help you find a fit, prepare documents, and track status. You always apply on the official provider website.' },
     { q: 'How is the match score calculated?', a: 'It compares your profile — target degree, field, language, and GPA — with each award. It is a guide, not a guarantee of eligibility.' },
-    { q: 'Can I use this without creating an account?', a: 'You can search and read details as a guest. Saving, tracking, and the dashboard need a free account so we can store your list on this device.' },
-    { q: 'When will admin and live data arrive?', a: 'Staff use a separate admin frontend (admin.html). A shared backend will come next so both apps talk to one source of truth.' }
+    { q: 'Can I use this without creating an account?', a: 'You can search and read details as a guest. Saving, tracking, essays, and notes need a free account so they store in the shared database.' },
+    { q: 'Where do staff add awards?', a: 'Use admin.html. Imported feeds and hand-added awards both land in the same MySQL catalogue students see.' }
   ];
 
   function getScholarship(id) {
@@ -392,6 +394,17 @@
     state.activity.unshift({ id: uid(), text, time: Date.now() });
     state.activity = state.activity.slice(0, 20);
     save();
+    if (state.user && typeof SFApi !== 'undefined') {
+      SFApi.post('/me/activity', { text }).catch(() => {});
+    }
+  }
+
+  async function saveSettings() {
+    save();
+    if (!state.user || typeof SFApi === 'undefined') return;
+    try {
+      await SFApi.put('/me/settings', state.settings);
+    } catch (_) { /* keep local copy */ }
   }
 
   function notifications() {
@@ -528,11 +541,16 @@
     }
   }
 
+  function goPage(href) {
+    if (window.sfGo) window.sfGo(href);
+    else location.href = href;
+  }
+
   function logout() {
     if (typeof SFApi !== 'undefined') SFApi.setToken(null, 'student');
     clearSession();
     showToast('You are signed out', 'info');
-    location.href = 'index.html';
+    goPage('index.html');
   }
 
   function applyTheme() {
@@ -543,6 +561,7 @@
     state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
     save();
     applyTheme();
+    saveSettings();
   }
 
   function showToast(message, type = 'info', duration = 2800) {
@@ -633,6 +652,13 @@
     });
   }
 
+  function brandMark() {
+    return '<img class="brand-mark" src="logo-mark.svg" alt="" width="40" height="40">';
+  }
+  function brandLockup(href = 'index.html') {
+    return `<a class="nav-logo" href="${href}">${brandMark()}<span class="brand-word">Scholarship<span>Finder</span></span></a>`;
+  }
+
   function navHTML(active) {
     const u = state.user;
     const notes = notifications();
@@ -640,15 +666,16 @@
       <a class="skip-link" href="#main">Skip to content</a>
       <nav class="nav" id="mainNav">
         <div class="nav-inner">
-          <a class="nav-logo" href="index.html"><span class="nav-logo-mark">✦</span> ScholarshipFinder</a>
+          ${brandLockup('index.html')}
           <ul class="nav-links">
-            <li><a class="nav-link ${active === 'home' ? 'active' : ''}" href="index.html">Home</a></li>
-            <li><a class="nav-link ${active === 'search' ? 'active' : ''}" href="search.html">Scholarships</a></li>
-            <li><a class="nav-link ${active === 'guides' ? 'active' : ''}" href="guides.html">Guides</a></li>
-            <li><a class="nav-link ${active === 'essay' ? 'active' : ''}" href="essay.html">Essay studio</a></li>
-            <li><a class="nav-link ${active === 'dashboard' ? 'active' : ''}" href="dashboard.html">Dashboard</a></li>
+            <li><a class="nav-link ${active === 'home' ? 'active' : ''}" data-tour="nav-home" href="index.html">Home</a></li>
+            <li><a class="nav-link ${active === 'search' ? 'active' : ''}" data-tour="nav-search" href="search.html">Scholarships</a></li>
+            <li><a class="nav-link ${active === 'guides' ? 'active' : ''}" data-tour="nav-guides" href="guides.html">Guides</a></li>
+            <li><a class="nav-link ${active === 'essay' ? 'active' : ''}" data-tour="nav-essay" href="essay.html">Essay studio</a></li>
+            <li><a class="nav-link ${active === 'dashboard' ? 'active' : ''}" data-tour="nav-dashboard" href="dashboard.html">Dashboard</a></li>
           </ul>
           <div class="nav-actions">
+            ${u ? '<button class="icon-btn" id="tourBtn" title="App tour" aria-label="Start application tour">✦</button>' : ''}
             <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">${state.settings.theme === 'dark' ? '☀' : '☾'}</button>
             <div style="position:relative">
               <button class="icon-btn" id="notifBtn" title="Notifications" aria-label="Notifications">🔔${notes.length && u ? '<span class="dot"></span>' : ''}</button>
@@ -676,11 +703,11 @@
         </div>
       </nav>
       <div class="nav-mobile" id="mobileNav">
-        <a class="nav-link" href="index.html">Home</a>
-        <a class="nav-link" href="search.html">Scholarships</a>
-        <a class="nav-link" href="guides.html">Guides</a>
-        <a class="nav-link" href="essay.html">Essay studio</a>
-        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" data-tour="nav-home" href="index.html">Home</a>
+        <a class="nav-link" data-tour="nav-search" href="search.html">Scholarships</a>
+        <a class="nav-link" data-tour="nav-guides" href="guides.html">Guides</a>
+        <a class="nav-link" data-tour="nav-essay" href="essay.html">Essay studio</a>
+        <a class="nav-link" data-tour="nav-dashboard" href="dashboard.html">Dashboard</a>
         ${u ? `<a class="nav-link" href="dashboard.html#profile">Profile</a>` : `<a class="nav-link" href="#signup" data-auth="signup">Create account</a>`}
       </div>`;
   }
@@ -690,7 +717,7 @@
       <footer class="footer">
         <div class="container footer-grid">
           <div>
-            <div class="nav-logo" style="color:#fff"><span class="nav-logo-mark">✦</span> ScholarshipFinder</div>
+            <div class="nav-logo">${brandMark()}<span class="brand-word">Scholarship<span>Finder</span></span></div>
             <p class="footer-desc">A calmer way to find funding, judge fit, and keep every deadline in one place.</p>
           </div>
           <div>
@@ -733,7 +760,7 @@
         <div class="modal-content">
           <button class="modal-close" data-close="loginModal">×</button>
           <h2 class="modal-title">Welcome back</h2>
-          <p class="modal-subtitle">Your shortlist and deadlines stay on this device until the backend ships.</p>
+          <p class="modal-subtitle">Your shortlist, notes, and essays save to your ScholarshipFinder account.</p>
           <form class="auth-form" id="loginForm">
             <div class="form-group"><label class="form-label">Email</label><input class="form-control" type="email" required placeholder="you@email.com"></div>
             <div class="form-group"><label class="form-label">Password</label><input class="form-control" type="password" required minlength="6" placeholder="At least 6 characters"></div>
@@ -993,8 +1020,10 @@
         return;
       }
       closeModal('loginModal');
+      sessionStorage.setItem('sf_tour_pending_v1', '1');
+      sessionStorage.setItem('sf_tour_step_v1', '0');
       showToast(`Welcome back, ${res.account.firstName}`, 'success');
-      location.href = 'dashboard.html';
+      goPage('dashboard.html');
     });
     document.getElementById('signupForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1010,8 +1039,10 @@
         return;
       }
       closeModal('signupModal');
+      sessionStorage.setItem('sf_tour_pending_v1', '1');
+      sessionStorage.setItem('sf_tour_step_v1', '0');
       showToast('Account created. Tell us what you want to study.', 'success');
-      location.href = 'dashboard.html#profile';
+      goPage('dashboard.html#profile');
     });
     document.getElementById('demoLogin')?.addEventListener('click', async () => {
       try {
@@ -1019,14 +1050,22 @@
       } catch {
         return;
       }
+      sessionStorage.setItem('sf_tour_pending_v1', '1');
+      sessionStorage.setItem('sf_tour_step_v1', '0');
       closeModal('loginModal');
       if (location.pathname.endsWith('dashboard.html')) location.reload();
-      else location.href = 'dashboard.html';
+      else goPage('dashboard.html');
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach((m) => closeModal(m.id));
     });
+    if (!document.querySelector('script[data-sf-tour]')) {
+      const script = document.createElement('script');
+      script.src = 'tour.js?v=4';
+      script.dataset.sfTour = '1';
+      document.body.appendChild(script);
+    }
   }
 
   window.SF = {
@@ -1034,11 +1073,12 @@
     state, save, daysLeft, fmtDate, urgency, matchScore, getScholarship,
     cardHTML, bindCardActions, mountChrome, showToast, showModal, closeModal,
     toggleSave, trackScholarship, toggleCompare, rememberView, isSaved, esc,
-    updateUser, addActivity, notifications, requireUser, initials, avatarHTML, readAvatarFile,
+    updateUser, addActivity, saveSettings, notifications, requireUser, initials, avatarHTML, readAvatarFile,
     upsertScholarship, removeScholarship, nextScholarshipId, refreshCatalog, enrich,
     applyCatalog, applyMe, reloadCatalog, patchApplication, deleteApplication,
     ensureAuthSeeds, registerAccount, checkLogin, requestReset, confirmReset, renderPasswordReset,
-    portalUrl, ready, PACK_ITEMS, packKeyForDoc, eligibilityMarks, eligibilityFit, fundingGap
+    portalUrl, ready, PACK_ITEMS, packKeyForDoc, eligibilityMarks, eligibilityFit, fundingGap,
+    brandMark, brandLockup
   };
   window.showToast = showToast;
   window.showModal = showModal;

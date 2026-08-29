@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student dashboard — ScholarshipFinder</title>
+  <script src="theme-boot.js"></script>
+  <link rel="icon" type="image/svg+xml" href="logo-mark.svg" />
+  <link rel="apple-touch-icon" href="logo-mark.png" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="dashboard.css" />
 </head>
@@ -13,15 +16,15 @@
     <aside class="dash-sidebar">
       <div class="dash-user" id="dashUser"></div>
       <nav class="dash-nav">
-        <button class="dash-nav-item active" data-section="overview">Overview</button>
-        <button class="dash-nav-item" data-section="applications">Applications <span class="count" id="appCount">0</span></button>
+        <button class="dash-nav-item active" data-tour="dash-overview" data-section="overview">Overview</button>
+        <button class="dash-nav-item" data-tour="dash-applications" data-section="applications">Applications <span class="count" id="appCount">0</span></button>
         <button class="dash-nav-item" data-section="saved">Saved <span class="count" id="savedCount">0</span></button>
-        <button class="dash-nav-item" data-section="pack">Document pack</button>
-        <button class="dash-nav-item" data-section="progress">Progress</button>
-        <button class="dash-nav-item" data-section="notes">Notes</button>
+        <button class="dash-nav-item" data-tour="dash-pack" data-section="pack">Document pack</button>
+        <button class="dash-nav-item" data-tour="dash-progress" data-section="progress">Progress</button>
+        <button class="dash-nav-item" data-tour="dash-notes" data-section="notes">Notes</button>
         <button class="dash-nav-item" data-section="deadlines">Deadlines</button>
         <button class="dash-nav-item" data-section="recommended">For you</button>
-        <button class="dash-nav-item" data-section="profile">Profile</button>
+        <button class="dash-nav-item" data-tour="dash-profile" data-section="profile">Profile</button>
         <button class="dash-nav-item" data-section="settings">Settings</button>
       </nav>
       <a class="btn btn-gold btn-sm w-100" href="essay.html">Essay studio</a>
@@ -30,8 +33,8 @@
     <div class="dash-main" id="dashMain"></div>
   </main>
   <div id="app-footer"></div>
-  <script src="api.js?v=2"></script>
-  <script src="main.js?v=2"></script>
-  <script src="dashboard.js?v=2"></script>
+  <script src="api.js?v=3"></script>
+  <script src="main.js?v=3"></script>
+  <script src="dashboard.js?v=3"></script>
 </body>
 </html>

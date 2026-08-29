@@ -180,22 +180,30 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="dash-card">
           ${SF.PACK_ITEMS.map((d) => {
             const row = SF.state.pack[d.key] || { status: 'missing', notes: '' };
-            return `<div class="pack-row">
-              <div><b>${d.name}</b><div class="text-muted">${d.hint}</div></div>
+            return `<div class="pack-row" style="grid-template-columns:1fr 140px;align-items:start">
+              <div>
+                <b>${d.name}</b><div class="text-muted">${d.hint}</div>
+                <input class="form-control" data-packnote="${d.key}" value="${SF.esc(row.notes || '')}" placeholder="Note (where the file lives, what is left)" style="margin-top:8px">
+              </div>
               <select class="form-control" data-pack="${d.key}">
                 ${[['missing', 'Missing'], ['started', 'Started'], ['ready', 'Ready']].map(([v, l]) => `<option value="${v}" ${row.status === v ? 'selected' : ''}>${l}</option>`).join('')}
               </select>
             </div>`;
           }).join('')}
         </div>`;
+      const savePack = async (key) => {
+        const status = main.querySelector(`[data-pack="${key}"]`)?.value || 'missing';
+        const notes = main.querySelector(`[data-packnote="${key}"]`)?.value || '';
+        SF.state.pack = await SFApi.put(`/me/pack/${key}`, { status, notes });
+        SF.save();
+      };
       main.querySelectorAll('[data-pack]').forEach((sel) => sel.onchange = async () => {
-        try {
-          SF.state.pack = await SFApi.put(`/me/pack/${sel.dataset.pack}`, { status: sel.value });
-          SF.save();
-          SF.showToast('Pack updated', 'success');
-        } catch (err) {
-          SF.showToast(err.message, 'error');
-        }
+        try { await savePack(sel.dataset.pack); SF.showToast('Pack updated', 'success'); }
+        catch (err) { SF.showToast(err.message, 'error'); }
+      });
+      main.querySelectorAll('[data-packnote]').forEach((box) => box.onchange = async () => {
+        try { await savePack(box.dataset.packnote); }
+        catch (err) { SF.showToast(err.message, 'error'); }
       });
     }
 
@@ -355,18 +363,18 @@ document.addEventListener('DOMContentLoaded', () => {
           ${[
             ['deadlineReminders', 'Deadline reminders', 'Alert when a tracked award is within 21 days'],
             ['statusUpdates', 'Status notes', 'Keep a local activity trail when you change status'],
-            ['weeklyDigest', 'New-award digest', 'We’ll use this preference when email exists'],
-            ['publicProfile', 'Discoverable profile', 'Off until the backend exists']
+            ['weeklyDigest', 'New-award digest', 'Saved on your account. Email sending is not connected yet.'],
+            ['publicProfile', 'Show my first name on shared shortlists', 'Stores the preference. Share links already hide your password and essays.']
           ].map(([key, title, desc]) => `
             <div class="setting-row">
               <div><b>${title}</b><div class="text-muted">${desc}</div></div>
               <label class="toggle"><input type="checkbox" data-set="${key}" ${st[key] ? 'checked' : ''}><span class="toggle-knob"></span></label>
             </div>`).join('')}
         </div>`;
-      main.querySelectorAll('[data-set]').forEach((i) => i.onchange = () => {
+      main.querySelectorAll('[data-set]').forEach((i) => i.onchange = async () => {
         SF.state.settings[i.dataset.set] = i.checked;
-        SF.save();
-        SF.showToast('Preference saved', 'success');
+        await SF.saveSettings();
+        SF.showToast('Preference saved to your account', 'success');
       });
     }
   }

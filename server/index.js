@@ -188,7 +188,8 @@ async function findUserById(id) {
 }
 
 async function loadMe(userId) {
-  const user = mapUser(await findUserById(userId));
+  const rawUser = await findUserById(userId);
+  const user = mapUser(rawUser);
   const [savedRows] = await getPool().query(
     'SELECT scholarship_id FROM saved_scholarships WHERE student_id = ?',
     [userId]
@@ -239,6 +240,16 @@ async function loadMe(userId) {
     'SELECT * FROM essay_drafts WHERE student_id = ? ORDER BY updated_at DESC',
     [userId]
   );
+  const [actRows] = await getPool().query(
+    'SELECT id, text, created_at FROM student_activity WHERE student_id = ? ORDER BY id DESC LIMIT 20',
+    [userId]
+  );
+  let settings = null;
+  try {
+    settings = rawUser && rawUser.settings_json ? JSON.parse(rawUser.settings_json) : null;
+  } catch {
+    settings = null;
+  }
   const me = {
     user,
     saved: savedRows.map((r) => r.scholarship_id),
@@ -247,7 +258,9 @@ async function loadMe(userId) {
     pack,
     funding,
     notes: noteRows.map(mapNote),
-    essays: essayRows.map(mapEssay)
+    essays: essayRows.map(mapEssay),
+    settings,
+    activity: actRows.map((r) => ({ id: r.id, text: r.text, time: new Date(r.created_at).getTime() }))
   };
   me.journey = journeyFromMe(me);
   return me;
@@ -410,6 +423,39 @@ app.put('/api/me', auth, async (req, res) => {
       ]
     );
     res.json(await loadMe(req.user.id));
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.put('/api/me/settings', auth, studentOnly, async (req, res) => {
+  try {
+    const cur = await findUserById(req.user.id);
+    let prev = {};
+    try { prev = cur.settings_json ? JSON.parse(cur.settings_json) : {}; } catch { prev = {}; }
+    const next = {
+      theme: req.body.theme === 'dark' ? 'dark' : 'light',
+      deadlineReminders: req.body.deadlineReminders !== false,
+      statusUpdates: req.body.statusUpdates !== false,
+      weeklyDigest: Boolean(req.body.weeklyDigest),
+      publicProfile: Boolean(req.body.publicProfile),
+      premiumWaitlist: Boolean(req.body.premiumWaitlist || prev.premiumWaitlist)
+    };
+    await getPool().query('UPDATE users SET settings_json = ? WHERE id = ?', [JSON.stringify(next), req.user.id]);
+    res.json(await loadMe(req.user.id));
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/me/activity', auth, studentOnly, async (req, res) => {
+  try {
+    const text = String(req.body.text || '').slice(0, 500);
+    if (text) {
+      await getPool().query('INSERT INTO student_activity (student_id, text) VALUES (?, ?)', [req.user.id, text]);
+    }
+    const me = await loadMe(req.user.id);
+    res.status(201).json(me.activity);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
